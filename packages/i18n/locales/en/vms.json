@@ -1,0 +1,26 @@
+{
+  "title": "Virtual machines",
+  "name": "Name",
+  "size": "Size",
+  "status": "Status",
+  "actions": "Actions",
+  "create": "Create",
+  "delete": "Delete {{name}}",
+  "start": "Start {{name}}",
+  "stop": "Stop {{name}}",
+  "running": "Running",
+  "stopped": "Stopped",
+  "empty": "No virtual machines yet.",
+  "loadError": "Could not load virtual machines.",
+  "saveError": "The change could not be saved.",
+  "retry": "Retry",
+  "validation": {
+    "format": "Use 3 to 30 lowercase letters, digits or hyphens, starting with a letter.",
+    "duplicate": "That name is already in use."
+  },
+  "sizes": {
+    "small": "Small",
+    "medium": "Medium",
+    "large": "Large"
+  }
+}

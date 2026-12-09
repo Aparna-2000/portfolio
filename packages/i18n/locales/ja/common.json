@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "home": "ホーム",
+    "experience": "職務経歴",
+    "console": "クラウドコンソール",
+    "language": "English"
+  },
+  "home": {
+    "title": "Aparna Ramadass",
+    "role": "ソフトウェアエンジニア：React、TypeScript、Python",
+    "summary": "エンタープライズ向けクラウドのUI開発経験2年以上。コンポーネント設計、状態管理、自動テスト、マイクロフロントエンド。サイバーセキュリティ修士。",
+    "cta": "デモを試す",
+    "email": "メールする",
+    "built": "このサイトの構成",
+    "disclaimer": "このデモは架空のデータを使った個人プロジェクトです。勤務先のコードやデータは含まれていません。",
+    "linkedin": "LinkedIn"
+  },
+  "experience": {
+    "title": "職務経歴",
+    "associateTitle": "アソシエイトソフトウェアエンジニア、楽天インド（2022年6月〜2024年5月）",
+    "associateUi": "ReduxとReact Queryを使い、10以上のクラウドサービスのUIをReact Hooksで開発。",
+    "associateTesting": "JestとCypressで単体テストとE2Eテストを作成。",
+    "associateMicroFrontend": "サービス間の分離を高めるためマイクロフロントエンドへ移行。",
+    "internTitle": "テクニカルインターン、楽天インド（2022年1月〜6月）",
+    "internBilling": "複数ステップのプロビジョニング向け課金UIを開発。",
+    "internI18n": "初期の国際化対応に貢献。",
+    "mscTitle": "サイバーセキュリティ修士、サリー大学",
+    "mscProject": "研究：SPAにおける安全なセッション管理。"
+  },
+  "remote": {
+    "error": "デモを読み込めませんでした。他のページは利用できます。",
+    "retry": "再読み込み"
+  },
+  "meta": {
+    "title": "Aparna Ramadass｜ソフトウェアエンジニア",
+    "description": "ソフトウェアエンジニア Aparna Ramadass のポートフォリオ"
+  }
+}

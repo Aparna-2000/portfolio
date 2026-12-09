@@ -1,0 +1,9 @@
+{
+  "name": "vms",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "webpack serve --env dev",
+    "build": "webpack"
+  }
+}

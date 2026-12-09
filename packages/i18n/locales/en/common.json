@@ -1,0 +1,38 @@
+{
+  "nav": {
+    "home": "Home",
+    "experience": "Experience",
+    "console": "Cloud console demo",
+    "language": "日本語"
+  },
+  "home": {
+    "title": "Aparna Ramadass",
+    "role": "Software Engineer: React, TypeScript, Python",
+    "summary": "2+ years building user interfaces for enterprise cloud platforms, with component-based architecture, state management, automated testing and micro-frontends. MSc in Cyber Security.",
+    "cta": "Try the live demo",
+    "email": "Email me",
+    "built": "How this site is built",
+    "disclaimer": "The demo is a personal project with fictional data. It contains no employer code or data.",
+    "linkedin": "LinkedIn"
+  },
+  "experience": {
+    "title": "Experience",
+    "associateTitle": "Associate Software Engineer, Rakuten India (June 2022 to May 2024)",
+    "associateUi": "Built React hooks based UIs for 10+ enterprise cloud services, using Redux and React Query.",
+    "associateTesting": "Wrote unit and end-to-end tests with Jest and Cypress.",
+    "associateMicroFrontend": "Migrated to a micro-frontend architecture to improve isolation between services.",
+    "internTitle": "Technical Intern, Rakuten India (January 2022 to June 2022)",
+    "internBilling": "Developed billing UI for multi-step provisioning flows.",
+    "internI18n": "Contributed to early internationalisation work.",
+    "mscTitle": "MSc Cyber Security, University of Surrey",
+    "mscProject": "Project: secure session management in single page applications."
+  },
+  "remote": {
+    "error": "The demo could not be loaded. The rest of the site still works.",
+    "retry": "Reload"
+  },
+  "meta": {
+    "title": "Aparna Ramadass | Software Engineer",
+    "description": "Portfolio of Aparna Ramadass, software engineer"
+  }
+}

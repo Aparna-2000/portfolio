@@ -1,0 +1,7 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: console
+      MYSQL_ROOT_PASSWORD: local-dev-only
+    ports: ['3306:3306']

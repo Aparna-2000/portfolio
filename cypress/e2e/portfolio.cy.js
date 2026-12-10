@@ -76,4 +76,90 @@ describe('portfolio', () => {
       });
     });
   });
+
+  const addName = (name) => {
+    cy.get('input').first().type(name);
+    cy.contains('button', 'Create').click();
+  };
+  const openConsole = () => {
+    cy.contains('a', 'Cloud console demo').click();
+    cy.contains('billing-worker');
+  };
+
+  it('rejects an invalid name and creates nothing', () => {
+    openConsole();
+    addName('AB');
+    cy.contains('Use 3 to 30 lowercase letters');
+    cy.get('tbody tr').should('have.length', 2);
+  });
+
+  it('rejects a name that is already in use', () => {
+    openConsole();
+    addName('web-frontend');
+    cy.contains('That name is already in use.');
+    cy.get('tbody tr').should('have.length', 2);
+  });
+
+  it('creates a large ARM machine', () => {
+    openConsole();
+    cy.contains('[role="combobox"]', 'Intel Xeon').click();
+    cy.contains('[role="option"]', 'Ampere Altra').click();
+    cy.get('[role="listbox"]').should('not.exist');
+    cy.contains('[role="combobox"]', 'Small').click();
+    cy.contains('[role="option"]', 'Large').click();
+    cy.get('[role="listbox"]').should('not.exist');
+    addName('ml-worker');
+    cy.contains('tr', 'ml-worker').should('contain', 'ARM64').and('contain', '8 vCPU');
+  });
+
+  it('shows Stopping and then Stopped', () => {
+    openConsole();
+    cy.get('[aria-label="Stop web-frontend"]').click();
+    cy.contains('tr', 'web-frontend').should('contain', 'Stopping');
+    cy.contains('tr', 'web-frontend').should('contain', 'Stopped');
+  });
+
+  it('shows the empty state after every machine is deleted', () => {
+    openConsole();
+    cy.get('[aria-label="Delete web-frontend"]').click();
+    cy.contains('td', 'web-frontend').should('not.exist');
+    cy.get('[aria-label="Delete billing-worker"]').click();
+    cy.contains('No virtual machines yet.');
+  });
+
+  it('opens the experience page from the menu', () => {
+    cy.contains('a', 'Experience').click();
+    cy.contains('Academic journey').should('not.exist');
+    cy.contains('Associate Software Engineer');
+  });
+
+  it('shows the home page for an unknown address', () => {
+    cy.visit('/#/no-such-page');
+    cy.contains('h1', 'Aparna Ramadass');
+  });
+
+  it('remembers the light theme after a reload', () => {
+    cy.get('[aria-label="Switch between light and dark"]').click();
+    cy.reload();
+    cy.get('body').should('have.css', 'background-color', 'rgb(247, 248, 245)');
+  });
+
+  it('shows the demo in Japanese', () => {
+    cy.contains('button', 'Japanese').click();
+    cy.get('a[href="#/console"]').first().click();
+    cy.contains('仮想マシン');
+    cy.contains('実行中');
+  });
+});
+
+describe('portfolio when the demo cannot be downloaded', () => {
+  it('shows an error and keeps the rest of the site usable', () => {
+    // The browser may report the blocked script itself; the page behaviour is what is checked here.
+    cy.on('uncaught:exception', () => false);
+    cy.intercept('GET', '**/remotes/vms/remoteEntry.js*', { statusCode: 500 });
+    cy.visit('/#/console');
+    cy.contains('The demo could not be loaded.');
+    cy.contains('a', 'Experience').click();
+    cy.contains('Associate Software Engineer');
+  });
 });

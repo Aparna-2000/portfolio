@@ -12,6 +12,13 @@ jest.mock('vms/VmConsole', () => ({ __esModule: true, default: () => <p>remote c
 });
 jest.mock('vms/prefetch', () => ({ prefetchVms: () => mockPrefetch() }), { virtual: true });
 
+// The home page also lists experience, so wait until its other sections have gone.
+const expectExperiencePage = () =>
+  waitFor(() => {
+    expect(screen.queryByText('Academic journey')).not.toBeInTheDocument();
+    expect(screen.getByText('Associate Software Engineer')).toBeInTheDocument();
+  });
+
 beforeAll(() => initI18n());
 beforeEach(() => localStorage.clear());
 
@@ -37,7 +44,7 @@ it('opens the experience page and the remote console from the menu', async () =>
   renderAt('/');
 
   await user.click(await screen.findByRole('link', { name: 'Experience' }));
-  expect(await screen.findByText('Associate Software Engineer')).toBeInTheDocument();
+  await expectExperiencePage();
 
   await user.click(screen.getByRole('link', { name: 'Cloud console demo' }));
   expect(await screen.findByText('remote console')).toBeInTheDocument();
@@ -60,7 +67,7 @@ it('stays usable when the remote cannot be prefetched', async () => {
   await user.hover(await screen.findByRole('link', { name: 'Cloud console demo' }));
   await user.click(screen.getByRole('link', { name: 'Experience' }));
 
-  expect(await screen.findByText('Associate Software Engineer')).toBeInTheDocument();
+  await expectExperiencePage();
 });
 
 it('switches between dark and light', async () => {

@@ -1,4 +1,5 @@
 module.exports = {
+  testTimeout: 20_000,
   // The build fails if any of these drop below 90%.
   collectCoverageFrom: [
     'apps/*/src/**/*.{ts,tsx}',

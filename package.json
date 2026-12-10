@@ -55,6 +55,7 @@
     "concurrently": "^10.1.0",
     "copy-webpack-plugin": "^14.0.0",
     "cypress": "^16.5.1",
+    "cypress-real-events": "^1.15.1",
     "eslint": "^9.39.5",
     "eslint-plugin-i18next": "^6.1.5",
     "eslint-plugin-react-hooks": "^5.2.0",

@@ -1,3 +1,4 @@
+import 'cypress-real-events';
 import TEXT from '../../packages/i18n/locales/en/common.json';
 import VM_TEXT from '../../packages/i18n/locales/en/vms.json';
 import JA_TEXT from '../../packages/i18n/locales/ja/common.json';
@@ -56,6 +57,19 @@ describe('portfolio', () => {
 
   it('asks search engines not to list the page', () => {
     cy.get('meta[name="robots"]').should('have.attr', 'content', 'noindex');
+  });
+
+  it('lifts and outlines the publication card on hover', () => {
+    // Smooth scrolling would move the card while the pointer is being placed on it.
+    cy.document().then((doc) => {
+      doc.documentElement.style.scrollBehavior = 'auto';
+    });
+
+    cy.contains('.MuiPaper-outlined', TEXT.EDUCATION.PUBLICATION_LINK)
+      .should('have.css', 'transform', 'none')
+      .realHover({ scrollBehavior: 'center' })
+      .should('have.css', 'border-top-color', 'rgb(45, 212, 191)')
+      .and('have.css', 'transform', 'matrix(1, 0, 0, 1, 0, -4)');
   });
 
   it('animates the cloud graphic', () => {

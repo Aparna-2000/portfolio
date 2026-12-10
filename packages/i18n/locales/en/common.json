@@ -30,10 +30,12 @@
     },
     "intern": {
       "role": "Technical Intern",
-      "billing": "Billing and provisioning flows",
-      "billingDetail": "Developed multi-step transactional UI with tracking by workflow ID.",
+      "billing": "Billing interfaces",
+      "billingDetail": "Added new billing features to the private cloud UI and improved its usability.",
       "localisation": "Internationalisation",
-      "localisationDetail": "Structured components for multi-language support."
+      "localisationDetail": "Structured components for multi-language support, working with a remote team in Japan.",
+      "workflow": "Workflow UI",
+      "workflowDetail": "Developed multi-step provisioning flows with tracking by workflow ID."
     }
   },
   "remote": {
@@ -71,7 +73,9 @@
     "mscDetail": "Secure systems and applications, security architecture, digital forensics, network and cloud security, cyber governance, ethical hacking.",
     "publicationLabel": "IEEE",
     "publicationLink": "Read on IEEE Xplore",
-    "publicationTitle": "Publication"
+    "publicationTitle": "Publication",
+    "btechLocation": "Bangalore, India",
+    "mscLocation": "Guildford, United Kingdom"
   },
   "highlights": {
     "services": "10+",

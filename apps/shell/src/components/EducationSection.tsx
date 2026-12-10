@@ -1,3 +1,4 @@
+import PlaceIcon from '@mui/icons-material/Place';
 import SchoolIcon from '@mui/icons-material/School';
 import SecurityIcon from '@mui/icons-material/Security';
 import Box from '@mui/material/Box';
@@ -41,6 +42,16 @@ export function EducationSection() {
               <Typography variant="h6" component="h3" gutterBottom>
                 {t(`education.${degree.id}`)}
               </Typography>
+              <Stack
+                direction="row"
+                spacing={0.5}
+                sx={{ alignItems: 'center', mb: 1, color: 'primary.main' }}
+              >
+                <PlaceIcon fontSize="small" />
+                <Typography variant="body2" sx={{ fontWeight: 600 }}>
+                  {t(`education.${degree.id}Location`)}
+                </Typography>
+              </Stack>
               <Typography variant="body2" color="text.secondary">
                 {t(`education.${degree.id}Detail`)}
               </Typography>

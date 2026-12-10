@@ -30,10 +30,12 @@
     },
     "intern": {
       "role": "テクニカルインターン",
-      "billing": "課金とプロビジョニングのフロー",
-      "billingDetail": "ワークフローIDで追跡できる複数ステップのUIを開発。",
-      "localisation": "国際化",
-      "localisationDetail": "多言語対応を前提にコンポーネントを設計。"
+      "billing": "課金UI",
+      "billingDetail": "プライベートクラウドのUIに課金の新機能を追加し、使いやすさを改善しました。",
+      "localisation": "国際化対応",
+      "localisationDetail": "日本のリモートチームと連携しながら、多言語対応できるようコンポーネントを設計しました。",
+      "workflow": "ワークフローUI",
+      "workflowDetail": "ワークフローIDで追跡できる、複数ステップのプロビジョニング画面を開発しました。"
     }
   },
   "remote": {
@@ -71,7 +73,9 @@
     "mscDetail": "セキュアシステムとアプリケーション、セキュリティアーキテクチャ、デジタルフォレンジック、ネットワークとクラウドのセキュリティ、サイバーガバナンス、倫理的ハッキング。",
     "publicationLabel": "IEEE",
     "publicationLink": "IEEE Xploreで読む",
-    "publicationTitle": "論文発表"
+    "publicationTitle": "論文発表",
+    "btechLocation": "インド、バンガロール",
+    "mscLocation": "英国、ギルフォード"
   },
   "highlights": {
     "services": "10以上",

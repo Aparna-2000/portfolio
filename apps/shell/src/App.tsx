@@ -1,3 +1,4 @@
+import type { PaletteMode } from '@mui/material/styles';
 import Container from '@mui/material/Container';
 import Skeleton from '@mui/material/Skeleton';
 import { lazy, Suspense } from 'react';
@@ -10,12 +11,17 @@ import { Home } from './pages/Home';
 const Experience = lazy(() => import('./pages/Experience'));
 const VmConsole = lazy(() => import('vms/VmConsole'));
 
-export function App() {
+interface Props {
+  mode: PaletteMode;
+  onToggleMode: () => void;
+}
+
+export function App({ mode, onToggleMode }: Props) {
   useDocumentLanguage();
   return (
     <>
-      <Header />
-      <Container component="main" maxWidth="md" sx={{ py: 5 }}>
+      <Header mode={mode} onToggleMode={onToggleMode} />
+      <Container component="main" maxWidth="lg" sx={{ py: 5 }}>
         <Suspense fallback={<Skeleton variant="rounded" height={240} />}>
           <Routes>
             <Route path="/" element={<Home />} />

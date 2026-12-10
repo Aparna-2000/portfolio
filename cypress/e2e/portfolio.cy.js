@@ -9,7 +9,7 @@ describe('portfolio', () => {
   });
   it('switches language', () => {
     cy.visit('/');
-    cy.contains('button', '日本語').click();
+    cy.contains('button', 'Japanese').click();
     cy.contains('職務経歴');
   });
 });

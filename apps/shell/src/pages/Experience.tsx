@@ -1,15 +1,16 @@
+import WorkIcon from '@mui/icons-material/Work';
 import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Fade from '@mui/material/Fade';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
+import { IconBadge } from '../components/IconBadge';
 import { useInView } from '../hooks/useInView';
 
 const ROLES = [
   { title: 'associateTitle', points: ['associateUi', 'associateTesting', 'associateMicroFrontend'] },
   { title: 'internTitle', points: ['internBilling', 'internI18n'] },
-  { title: 'mscTitle', points: ['mscProject'] },
 ];
 
 function RoleCard({ title, points }: (typeof ROLES)[number]) {
@@ -20,9 +21,14 @@ function RoleCard({ title, points }: (typeof ROLES)[number]) {
       <Fade in={inView} timeout={600}>
         <Card variant="outlined">
           <CardContent>
-            <Typography variant="h6" component="h2">
-              {t(`experience.${title}`)}
-            </Typography>
+            <Stack direction="row" spacing={2} sx={{ alignItems: 'center' }}>
+              <IconBadge>
+                <WorkIcon />
+              </IconBadge>
+              <Typography variant="h6" component="h2">
+                {t(`experience.${title}`)}
+              </Typography>
+            </Stack>
             <ul>
               {points.map((point) => (
                 <li key={point}>

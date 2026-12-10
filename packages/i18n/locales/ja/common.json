@@ -3,17 +3,18 @@
     "home": "ホーム",
     "experience": "職務経歴",
     "console": "クラウドコンソール",
-    "language": "English"
+    "language": "言語",
+    "theme": "ライト／ダークを切り替える"
   },
   "home": {
     "title": "Aparna Ramadass",
     "role": "ソフトウェアエンジニア：React、TypeScript、Python",
-    "summary": "エンタープライズ向けクラウドのUI開発経験2年以上。コンポーネント設計、状態管理、自動テスト、マイクロフロントエンド。サイバーセキュリティ修士。",
+    "summary": "エンタープライズ向けクラウドのUIを開発。コンポーネント設計、状態管理、自動テスト、マイクロフロントエンド。サイバーセキュリティ修士。",
     "cta": "デモを試す",
     "email": "メールする",
-    "built": "このサイトの構成",
-    "disclaimer": "このデモは架空のデータを使った個人プロジェクトです。勤務先のコードやデータは含まれていません。",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "greeting": "はじめまして",
+    "badge": "セキュリティを学んだソフトウェアエンジニア"
   },
   "experience": {
     "title": "職務経歴",
@@ -23,9 +24,7 @@
     "associateMicroFrontend": "サービス間の分離を高めるためマイクロフロントエンドへ移行。",
     "internTitle": "テクニカルインターン、楽天インド（2022年1月〜6月）",
     "internBilling": "複数ステップのプロビジョニング向け課金UIを開発。",
-    "internI18n": "初期の国際化対応に貢献。",
-    "mscTitle": "サイバーセキュリティ修士、サリー大学",
-    "mscProject": "研究：SPAにおける安全なセッション管理。"
+    "internI18n": "初期の国際化対応に貢献。"
   },
   "remote": {
     "error": "デモを読み込めませんでした。他のページは利用できます。",
@@ -34,5 +33,50 @@
   "meta": {
     "title": "Aparna Ramadass｜ソフトウェアエンジニア",
     "description": "ソフトウェアエンジニア Aparna Ramadass のポートフォリオ"
+  },
+  "architecture": {
+    "title": "このサイトの仕組み",
+    "shell": "ホストシェル",
+    "shellDetail": "ルーティング、テーマ、言語",
+    "remote": "リモート：クラウドコンソール",
+    "remoteDetail": "Module Federationで必要なときに読み込み",
+    "api": "API層",
+    "apiDetail": "オンラインはモックAPI、ローカルはFastAPIとMySQL"
+  },
+  "skills": {
+    "title": "スキル",
+    "languages": "言語",
+    "frontend": "フロントエンド",
+    "testing": "テスト",
+    "backend": "バックエンド",
+    "devops": "DevOpsとツール",
+    "security": "サイバーセキュリティ",
+    "microFrontends": "マイクロフロントエンド",
+    "components": "コンポーネント設計",
+    "localisation": "国際化（i18n）",
+    "crossBrowser": "クロスブラウザ対応",
+    "network": "ネットワークセキュリティ",
+    "cloud": "クラウドセキュリティ",
+    "pentest": "倫理的ハッキングと侵入テスト",
+    "forensics": "デジタルフォレンジック",
+    "cryptography": "暗号技術"
+  },
+  "projects": {
+    "title": "主な実績",
+    "console": "クラウドコンソールのデモ",
+    "consoleDetail": "個人プロジェクト：フォーム、キャッシュ、翻訳、テストを備えたマイクロフロントエンド。",
+    "session": "SPAの安全なセッション管理",
+    "sessionDetail": "JWT認証、リフレッシュトークンのローテーション、HttpOnly Cookie、CSP。",
+    "iot": "IoTの中間者攻撃対策",
+    "iotDetail": "2022年IEEE掲載：代替ルーティングによる検知と緩和。",
+    "forensics": "デジタルフォレンジック分析",
+    "forensicsDetail": "ISROにてデジタル証拠のテキストクラスタリングとマイニング。"
+  },
+  "academics": {
+    "title": "学歴",
+    "btech": "コンピュータサイエンス工学士、PES大学",
+    "btechDetail": "ネットワーク・情報・IoTセキュリティ、データベース、データ構造、Web技術、ソフトウェア工学。",
+    "msc": "サイバーセキュリティ修士、サリー大学",
+    "mscDetail": "セキュアシステムとアプリケーション、セキュリティアーキテクチャ、デジタルフォレンジック、ネットワークとクラウドのセキュリティ、サイバーガバナンス、倫理的ハッキング。"
   }
 }

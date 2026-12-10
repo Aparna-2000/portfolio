@@ -1,15 +1,9 @@
 import { initI18n } from '@portfolio/i18n';
-import CssBaseline from '@mui/material/CssBaseline';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { createRoot } from 'react-dom/client';
 import { HashRouter } from 'react-router-dom';
-import { App } from './App';
+import { Root } from './Root';
 
-const theme = createTheme({
-  palette: { primary: { main: '#3949ab' }, background: { default: '#f6f7fb' } },
-  shape: { borderRadius: 10 },
-});
 const queryClient = new QueryClient();
 
 async function start() {
@@ -27,14 +21,11 @@ async function start() {
   }
   await initI18n();
   createRoot(document.getElementById('root')!).render(
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <QueryClientProvider client={queryClient}>
-        <HashRouter>
-          <App />
-        </HashRouter>
-      </QueryClientProvider>
-    </ThemeProvider>,
+    <QueryClientProvider client={queryClient}>
+      <HashRouter>
+        <Root />
+      </HashRouter>
+    </QueryClientProvider>,
   );
 }
 void start();

@@ -3,17 +3,18 @@
     "home": "Home",
     "experience": "Experience",
     "console": "Cloud console demo",
-    "language": "日本語"
+    "language": "Language",
+    "theme": "Switch between light and dark"
   },
   "home": {
     "title": "Aparna Ramadass",
     "role": "Software Engineer: React, TypeScript, Python",
-    "summary": "2+ years building user interfaces for enterprise cloud platforms, with component-based architecture, state management, automated testing and micro-frontends. MSc in Cyber Security.",
+    "summary": "I build user interfaces for enterprise cloud platforms, with component-based architecture, state management, automated testing and micro-frontends. MSc in Cyber Security.",
     "cta": "Try the live demo",
     "email": "Email me",
-    "built": "How this site is built",
-    "disclaimer": "The demo is a personal project with fictional data. It contains no employer code or data.",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "greeting": "Hello, I am",
+    "badge": "Software engineer with a security background"
   },
   "experience": {
     "title": "Experience",
@@ -23,9 +24,7 @@
     "associateMicroFrontend": "Migrated to a micro-frontend architecture to improve isolation between services.",
     "internTitle": "Technical Intern, Rakuten India (January 2022 to June 2022)",
     "internBilling": "Developed billing UI for multi-step provisioning flows.",
-    "internI18n": "Contributed to early internationalisation work.",
-    "mscTitle": "MSc Cyber Security, University of Surrey",
-    "mscProject": "Project: secure session management in single page applications."
+    "internI18n": "Contributed to early internationalisation work."
   },
   "remote": {
     "error": "The demo could not be loaded. The rest of the site still works.",
@@ -34,5 +33,50 @@
   "meta": {
     "title": "Aparna Ramadass | Software Engineer",
     "description": "Portfolio of Aparna Ramadass, software engineer"
+  },
+  "architecture": {
+    "title": "How this site works",
+    "shell": "Host shell",
+    "shellDetail": "Routing, theme, language",
+    "remote": "Remote: cloud console",
+    "remoteDetail": "Loaded on demand with Module Federation",
+    "api": "API layer",
+    "apiDetail": "Mock API online, FastAPI and MySQL locally"
+  },
+  "skills": {
+    "title": "Skills",
+    "languages": "Languages",
+    "frontend": "Frontend",
+    "testing": "Testing",
+    "backend": "Backend",
+    "devops": "DevOps and tools",
+    "security": "Cyber Security",
+    "microFrontends": "Micro-frontends",
+    "components": "Component-based architecture",
+    "localisation": "i18n localisation",
+    "crossBrowser": "Cross-browser support",
+    "network": "Network security",
+    "cloud": "Cloud security",
+    "pentest": "Ethical hacking and penetration testing",
+    "forensics": "Digital forensics",
+    "cryptography": "Cryptography"
+  },
+  "projects": {
+    "title": "Selected work",
+    "console": "Cloud console demo",
+    "consoleDetail": "Personal project: a micro-frontend with forms, caching, translation and tests.",
+    "session": "Secure session management in SPAs",
+    "sessionDetail": "JWT authentication, refresh token rotation, HttpOnly cookies and CSP protections.",
+    "iot": "Man-in-the-middle mitigation in IoT",
+    "iotDetail": "Published at IEEE, 2022: detection and mitigation through alternate routing.",
+    "forensics": "Digital forensics analysis",
+    "forensicsDetail": "Text clustering and mining of digital evidence, at ISRO."
+  },
+  "academics": {
+    "title": "Academic journey",
+    "btech": "B.Tech in Computer Science Engineering, PES University",
+    "btechDetail": "Network, information and IoT security, databases, data structures, web technologies and software engineering.",
+    "msc": "MSc in Cyber Security, University of Surrey",
+    "mscDetail": "Secure systems and applications, security architecture, digital forensics, network and cloud security, cyber governance, ethical hacking."
   }
 }

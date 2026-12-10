@@ -2,7 +2,7 @@
 
 A personal project with fictional data.
 
-![CI](https://github.com/YOUR-USERNAME/portfolio/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Aparna-2000/portfolio/actions/workflows/ci.yml/badge.svg)
 
 ## Structure
 

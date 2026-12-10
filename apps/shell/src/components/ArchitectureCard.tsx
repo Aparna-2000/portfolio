@@ -1,16 +1,11 @@
-import CloudIcon from '@mui/icons-material/Cloud';
-import StorageIcon from '@mui/icons-material/Storage';
-import WebIcon from '@mui/icons-material/Web';
 import Box from '@mui/material/Box';
 import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
-import { IconBadge } from './IconBadge';
 import { ACCENT_GRADIENT } from '../theme';
 
 const LAYERS = ['shell', 'remote', 'api'] as const;
-const LAYER_ICONS = { shell: <WebIcon />, remote: <CloudIcon />, api: <StorageIcon /> };
 
 /** Shows how this site itself is put together. */
 export function ArchitectureCard() {
@@ -29,7 +24,6 @@ export function ArchitectureCard() {
               variant="outlined"
               sx={{ p: 2, ml: index, mr: index, display: 'flex', gap: 2, alignItems: 'center' }}
             >
-              <IconBadge>{LAYER_ICONS[layer]}</IconBadge>
               <Box>
                 <Typography sx={{ fontWeight: 700 }} color="primary">
                   {t(`architecture.${layer}`)}

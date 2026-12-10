@@ -7,17 +7,10 @@ import { Root } from './Root';
 const queryClient = new QueryClient();
 
 async function start() {
-  // Without a real API the mock service worker answers requests, so hosting stays free.
+  // Without a real API the demo answers requests inside the page, so hosting stays free.
   if (!process.env.API_URL) {
-    const [{ setupWorker }, { handlers }] = await Promise.all([
-      import('msw/browser'),
-      import('@portfolio/mocks'),
-    ]);
-    await setupWorker(...handlers).start({
-      serviceWorker: { url: './mockServiceWorker.js' },
-      onUnhandledRequest: 'bypass',
-      quiet: true,
-    });
+    const { installDemoApi } = await import('@portfolio/mocks/installDemoApi');
+    installDemoApi();
   }
   await initI18n();
   createRoot(document.getElementById('root')!).render(

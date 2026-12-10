@@ -8,23 +8,33 @@
   },
   "home": {
     "title": "Aparna Ramadass",
-    "role": "Software Engineer: React, TypeScript, Python",
-    "summary": "I build user interfaces for enterprise cloud platforms, with component-based architecture, state management, automated testing and micro-frontends. MSc in Cyber Security.",
     "cta": "Try the live demo",
     "email": "Email me",
     "linkedin": "LinkedIn",
-    "greeting": "Hello, I am",
-    "badge": "Software engineer with a security background"
+    "headline": "I build cloud products that are easy to use and hard to break.",
+    "summary": "At Rakuten I worked across the frontend and the Python services behind it, with automated testing and micro-frontends. I also hold a Master's in Cyber Security."
   },
   "experience": {
     "title": "Experience",
-    "associateTitle": "Associate Software Engineer, Rakuten India (June 2022 to May 2024)",
-    "associateUi": "Built React hooks based UIs for 10+ enterprise cloud services, using Redux and React Query.",
-    "associateTesting": "Wrote unit and end-to-end tests with Jest and Cypress.",
-    "associateMicroFrontend": "Migrated to a micro-frontend architecture to improve isolation between services.",
-    "internTitle": "Technical Intern, Rakuten India (January 2022 to June 2022)",
-    "internBilling": "Developed billing UI for multi-step provisioning flows.",
-    "internI18n": "Contributed to early internationalisation work."
+    "company": "Rakuten India",
+    "associate": {
+      "role": "Associate Software Engineer",
+      "cloudUi": "Interfaces for 10+ enterprise cloud services",
+      "cloudUiDetail": "Built React hooks based UIs for billing, monitoring and other services, managing state with Redux and React Query.",
+      "microFrontend": "Micro-frontend migration",
+      "microFrontendDetail": "Moved to a micro-frontend architecture to improve isolation between services.",
+      "backend": "Python services and data",
+      "backendDetail": "Worked on Flask and FastAPI endpoints behind the same interfaces, wrote and optimised MySQL queries and ran daily scheduled jobs.",
+      "testing": "Test-driven delivery",
+      "testingDetail": "Wrote Jest and Cypress tests and investigated end-to-end failures to improve reliability."
+    },
+    "intern": {
+      "role": "Technical Intern",
+      "billing": "Billing and provisioning flows",
+      "billingDetail": "Developed multi-step transactional UI with tracking by workflow ID.",
+      "localisation": "Internationalisation",
+      "localisationDetail": "Structured components for multi-language support."
+    }
   },
   "remote": {
     "error": "The demo could not be loaded. The rest of the site still works.",
@@ -44,39 +54,26 @@
     "apiDetail": "Mock API online, FastAPI and MySQL locally"
   },
   "skills": {
-    "title": "Skills",
-    "languages": "Languages",
-    "frontend": "Frontend",
-    "testing": "Testing",
-    "backend": "Backend",
-    "devops": "DevOps and tools",
+    "title": "Core skills",
+    "core": "Engineering",
     "security": "Cyber Security",
     "microFrontends": "Micro-frontends",
-    "components": "Component-based architecture",
-    "localisation": "i18n localisation",
-    "crossBrowser": "Cross-browser support",
+    "cryptography": "Cryptography",
     "network": "Network security",
-    "cloud": "Cloud security",
-    "pentest": "Ethical hacking and penetration testing",
-    "forensics": "Digital forensics",
-    "cryptography": "Cryptography"
+    "cloud": "Cloud security"
   },
-  "projects": {
-    "title": "Selected work",
-    "console": "Cloud console demo",
-    "consoleDetail": "Personal project: a micro-frontend with forms, caching, translation and tests.",
-    "session": "Secure session management in SPAs",
-    "sessionDetail": "JWT authentication, refresh token rotation, HttpOnly cookies and CSP protections.",
-    "iot": "Man-in-the-middle mitigation in IoT",
-    "iotDetail": "Published at IEEE, 2022: detection and mitigation through alternate routing.",
-    "forensics": "Digital forensics analysis",
-    "forensicsDetail": "Text clustering and mining of digital evidence, at ISRO."
-  },
-  "academics": {
-    "title": "Academic journey",
+  "education": {
+    "title": "Education",
     "btech": "B.Tech in Computer Science Engineering, PES University",
-    "btechDetail": "Network, information and IoT security, databases, data structures, web technologies and software engineering.",
-    "msc": "MSc in Cyber Security, University of Surrey",
-    "mscDetail": "Secure systems and applications, security architecture, digital forensics, network and cloud security, cyber governance, ethical hacking."
+    "msc": "Master's in Cyber Security, University of Surrey",
+    "publication": "IEEE publication: detection and mitigation of man-in-the-middle attacks in IoT"
+  },
+  "highlights": {
+    "services": "10+",
+    "servicesDetail": "enterprise cloud services",
+    "stack": "Full stack",
+    "stackDetail": "from interface to database",
+    "security": "Master's",
+    "securityDetail": "in Cyber Security"
   }
 }

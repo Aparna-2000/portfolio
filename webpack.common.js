@@ -47,7 +47,12 @@ module.exports = ({ dir, outDir, port, mode, plugins }) => ({
       ? [
           new CopyPlugin({
             patterns: [
-              { from: path.join(dir, 'public'), to: outDir, globOptions: { ignore: ['**/index.html'] } },
+              {
+                from: path.join(dir, 'public'),
+                to: outDir,
+                globOptions: { ignore: ['**/index.html'] },
+                noErrorOnMissing: true,
+              },
             ],
           }),
         ]

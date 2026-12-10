@@ -29,10 +29,30 @@ export const createAppTheme = (mode: PaletteMode) => {
       button: { textTransform: 'none', fontWeight: 600 },
     },
     components: {
-      // Default HTML element for each text style.
-      MuiTypography: {
-        defaultProps: {
-          variantMapping: { h4: 'h2', h5: 'h3', h6: 'h3', subtitle1: 'h4', overline: 'p' },
+      MuiCssBaseline: {
+        styleOverrides: {
+          html: { scrollBehavior: 'smooth' },
+          body: { transition: 'background-color 0.3s, color 0.3s' },
+          // One switch for people who ask their device for less motion.
+          '@media (prefers-reduced-motion: reduce)': {
+            '*, *::before, *::after': {
+              animation: 'none !important',
+              transition: 'none !important',
+              scrollBehavior: 'auto !important',
+            },
+          },
+        },
+      },
+      // Cards lift gently under the pointer.
+      MuiPaper: {
+        styleOverrides: {
+          outlined: {
+            transition: 'transform 0.25s ease, border-color 0.25s ease',
+            '&:hover': {
+              transform: 'translateY(-4px)',
+              borderColor: isDark ? '#2dd4bf' : '#0f766e',
+            },
+          },
         },
       },
     },

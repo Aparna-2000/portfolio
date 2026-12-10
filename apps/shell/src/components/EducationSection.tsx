@@ -20,7 +20,9 @@ export function EducationSection() {
   const text = useText();
   return (
     <Stack component="section" spacing={3}>
-      <Typography variant="h4">{text.ACADEMIC_JOURNEY}</Typography>
+      <Typography variant="h4" component="h2">
+        {text.ACADEMIC_JOURNEY}
+      </Typography>
       <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
         {DEGREES.map((degree) => (
           <Card
@@ -37,7 +39,7 @@ export function EducationSection() {
                   <degree.Graphic />
                 </IconBadge>
               </Box>
-              <Typography variant="h6" gutterBottom>
+              <Typography variant="h6" component="h3" gutterBottom>
                 {text.degree(degree.id)}
               </Typography>
               <Stack
@@ -57,7 +59,7 @@ export function EducationSection() {
           </Card>
         ))}
       </Box>
-      <Typography variant="h4" sx={{ pt: 4 }}>
+      <Typography variant="h4" component="h2" sx={{ pt: 4 }}>
         {text.PUBLICATION}
       </Typography>
       <PublicationCard />

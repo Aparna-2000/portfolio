@@ -56,7 +56,9 @@ export function SkillList() {
 
   return (
     <Stack component="section" spacing={3}>
-      <Typography variant="h4">{text.SKILLS}</Typography>
+      <Typography variant="h4" component="h2">
+        {text.SKILLS}
+      </Typography>
       <Box
         sx={{
           display: 'grid',
@@ -71,7 +73,9 @@ export function SkillList() {
                 <IconBadge>
                   <group.Graphic />
                 </IconBadge>
-                <Typography variant="h6">{text.skillGroup(group.id)}</Typography>
+                <Typography variant="h6" component="h3">
+                  {text.skillGroup(group.id)}
+                </Typography>
               </Stack>
               <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
                 {group.items.map((item) => (

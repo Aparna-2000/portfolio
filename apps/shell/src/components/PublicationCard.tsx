@@ -28,10 +28,12 @@ export function PublicationCard() {
         <ArticleIcon />
       </IconBadge>
       <Box sx={{ flex: 1 }}>
-        <Typography variant="overline" color="primary">
+        <Typography variant="overline" component="p" color="primary">
           {text.PUBLICATION_PUBLISHER}
         </Typography>
-        <Typography variant="h6">{text.PUBLICATION_NAME}</Typography>
+        <Typography variant="h6" component="h3">
+          {text.PUBLICATION_NAME}
+        </Typography>
       </Box>
       <Button
         variant="contained"

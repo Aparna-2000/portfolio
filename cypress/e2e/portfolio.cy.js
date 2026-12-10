@@ -47,6 +47,14 @@ describe('portfolio', () => {
     cy.get('body').should('have.css', 'background-color', 'rgb(247, 248, 245)');
   });
 
+  it('asks search engines not to list the page', () => {
+    cy.get('meta[name="robots"]').should('have.attr', 'content', 'noindex');
+  });
+
+  it('animates the cloud graphic', () => {
+    cy.get('svg .link').first().should('have.css', 'animation-name').and('not.equal', 'none');
+  });
+
   it('links to the IEEE publication', () => {
     cy.contains('h2', 'Publication');
     cy.contains('a', 'Read on IEEE Xplore').should(

@@ -6,13 +6,16 @@ import { Root } from './Root';
 
 const queryClient = new QueryClient();
 
+// Without a real API the demo answers requests inside the page, so hosting stays free.
+async function startDemoApi() {
+  if (process.env.API_URL) return;
+  const { installDemoApi } = await import('@portfolio/mocks/installDemoApi');
+  installDemoApi();
+}
+
 async function start() {
-  // Without a real API the demo answers requests inside the page, so hosting stays free.
-  if (!process.env.API_URL) {
-    const { installDemoApi } = await import('@portfolio/mocks/installDemoApi');
-    installDemoApi();
-  }
-  await initI18n();
+  // Neither step depends on the other, so they download in parallel.
+  await Promise.all([startDemoApi(), initI18n()]);
   createRoot(document.getElementById('root')!).render(
     <QueryClientProvider client={queryClient}>
       <HashRouter>

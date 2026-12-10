@@ -4,7 +4,10 @@ import { Component, type ReactNode } from 'react';
 import { Translation } from 'react-i18next';
 
 /** Keeps the shell usable when a remote cannot be loaded. */
-export class RemoteBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+export class RemoteBoundary extends Component<
+  { children: ReactNode; onRetry?: () => void },
+  { failed: boolean }
+> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
@@ -16,7 +19,11 @@ export class RemoteBoundary extends Component<{ children: ReactNode }, { failed:
         {(t) => (
           <Alert
             severity="error"
-            action={<Button onClick={() => window.location.reload()}>{t('remote.retry')}</Button>}
+            action={
+              <Button onClick={this.props.onRetry ?? (() => window.location.reload())}>
+                {t('remote.retry')}
+              </Button>
+            }
           >
             {t('remote.error')}
           </Alert>

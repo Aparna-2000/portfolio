@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint apps packages",
     "format": "prettier --write .",
-    "test": "jest",
+    "test": "jest --coverage",
     "e2e": "start-server-and-test preview http://localhost:4173 \"cypress run\"",
     "prepare": "husky || true"
   },
@@ -74,5 +74,8 @@
     "webpack": "^5.113.0",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^5.2.7"
-  }
+  },
+  "browserslist": [
+    "defaults and supports es6-module"
+  ]
 }

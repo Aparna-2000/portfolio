@@ -22,5 +22,13 @@
     "small": "小",
     "medium": "中",
     "large": "大"
-  }
+  },
+  "banner": {
+    "created": "仮想マシン「{{name}}」を作成しました。",
+    "deleted": "仮想マシン「{{name}}」を削除しました。"
+  },
+  "cpu": "プロセッサ",
+  "sizeSpec": "{{label}}: {{vcpu}} vCPU、メモリ{{memory}} GB",
+  "starting": "起動中",
+  "stopping": "停止処理中"
 }

@@ -4,7 +4,6 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
-import { ArchitectureCard } from '../components/ArchitectureCard';
 import { EducationSection } from '../components/EducationSection';
 import { ExperienceSection } from '../components/ExperienceSection';
 import { HeroGraphic } from '../components/HeroGraphic';
@@ -62,17 +61,7 @@ export function Home() {
 
       <ExperienceSection />
 
-      <Box
-        sx={{
-          display: 'grid',
-          gap: 6,
-          gridTemplateColumns: { xs: '1fr', md: '3fr 2fr' },
-          alignItems: 'start',
-        }}
-      >
-        <SkillList />
-        <ArchitectureCard />
-      </Box>
+      <SkillList />
 
       <EducationSection />
     </Stack>

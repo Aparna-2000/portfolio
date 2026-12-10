@@ -1,7 +1,7 @@
 import type { NewVm, Vm, VmStatus } from '../types';
 
 // The only file that knows about URLs. UI and validation do not change if an endpoint does.
-const url = (path = '') =>
+const url = (path: string) =>
   `${process.env.API_URL || new URL('.', document.baseURI).href.replace(/\/$/, '')}/api/vms${path}`;
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

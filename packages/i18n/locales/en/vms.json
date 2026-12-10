@@ -22,5 +22,13 @@
     "small": "Small",
     "medium": "Medium",
     "large": "Large"
-  }
+  },
+  "banner": {
+    "created": "Virtual machine {{name}} created.",
+    "deleted": "Virtual machine {{name}} deleted."
+  },
+  "cpu": "Processor",
+  "sizeSpec": "{{label}}: {{vcpu}} vCPU, {{memory}} GB RAM",
+  "starting": "Starting",
+  "stopping": "Stopping"
 }

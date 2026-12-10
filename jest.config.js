@@ -1,4 +1,15 @@
 module.exports = {
+  // The build fails if any of these drop below 90%.
+  collectCoverageFrom: [
+    'apps/*/src/**/*.{ts,tsx}',
+    'packages/**/*.ts',
+    '!**/node_modules/**',
+    '!**/*.d.ts',
+    '!**/*.test.{ts,tsx}',
+    // Entry files only wire libraries together. The Cypress tests run them for real.
+    '!apps/*/src/{index.ts,bootstrap.tsx}',
+  ],
+  coverageThreshold: { global: { statements: 90, branches: 90, functions: 90, lines: 90 } },
   testEnvironment: 'jest-fixed-jsdom',
   testEnvironmentOptions: { customExportConditions: [''] },
   roots: ['<rootDir>/apps', '<rootDir>/packages'],

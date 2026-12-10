@@ -44,29 +44,34 @@
     "title": "Aparna Ramadass | Software Engineer",
     "description": "Portfolio of Aparna Ramadass, software engineer"
   },
-  "architecture": {
-    "title": "How this site works",
-    "shell": "Host shell",
-    "shellDetail": "Routing, theme, language",
-    "remote": "Remote: cloud console",
-    "remoteDetail": "Loaded on demand with Module Federation",
-    "api": "API layer",
-    "apiDetail": "Mock API online, FastAPI and MySQL locally"
-  },
   "skills": {
-    "title": "Core skills",
-    "core": "Engineering",
+    "title": "Skills",
+    "languages": "Languages",
+    "frontend": "Frontend",
+    "testing": "Testing",
+    "backend": "Backend",
+    "devops": "DevOps and tools",
     "security": "Cyber Security",
     "microFrontends": "Micro-frontends",
+    "components": "Component-based architecture",
+    "localisation": "i18n localisation",
+    "crossBrowser": "Cross-browser support",
     "cryptography": "Cryptography",
     "network": "Network security",
-    "cloud": "Cloud security"
+    "cloud": "Cloud security",
+    "pentest": "Ethical hacking and penetration testing",
+    "forensics": "Digital forensics"
   },
   "education": {
-    "title": "Education",
+    "title": "Academic journey",
     "btech": "B.Tech in Computer Science Engineering, PES University",
     "msc": "Master's in Cyber Security, University of Surrey",
-    "publication": "IEEE publication: detection and mitigation of man-in-the-middle attacks in IoT"
+    "publication": "Detection and Mitigation of Man-in-the-Middle Attack in IoT through Alternate Routing",
+    "btechDetail": "Network, information and IoT security, databases, data structures, web technologies and software engineering.",
+    "mscDetail": "Secure systems and applications, security architecture, digital forensics, network and cloud security, cyber governance, ethical hacking.",
+    "publicationLabel": "IEEE",
+    "publicationLink": "Read on IEEE Xplore",
+    "publicationTitle": "Publication"
   },
   "highlights": {
     "services": "10+",

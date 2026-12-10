@@ -1,6 +1,6 @@
 import Box from '@mui/material/Box';
 
-const NODES = [
+const NODES: ReadonlyArray<readonly [x: number, y: number]> = [
   [70, 80],
   [330, 70],
   [60, 250],
@@ -22,24 +22,10 @@ export function HeroGraphic() {
         </g>
         {NODES.map(([x, y], index) => (
           <g key={`${x}-${y}`}>
-            <rect x={(x ?? 0) - 28} y={(y ?? 0) - 22} width="56" height="44" rx="10" fill="currentColor" />
-            <circle cx={(x ?? 0) - 14} cy={y} r="4" fill="#f59e0b" />
-            <rect
-              x={(x ?? 0) - 4}
-              y={(y ?? 0) - 7}
-              width={index % 2 ? 22 : 18}
-              height="4"
-              rx="2"
-              fill="#0b1220"
-            />
-            <rect
-              x={(x ?? 0) - 4}
-              y={(y ?? 0) + 3}
-              width={index % 2 ? 14 : 20}
-              height="4"
-              rx="2"
-              fill="#0b1220"
-            />
+            <rect x={x - 28} y={y - 22} width="56" height="44" rx="10" fill="currentColor" />
+            <circle cx={x - 14} cy={y} r="4" fill="#f59e0b" />
+            <rect x={x - 4} y={y - 7} width={index % 2 ? 22 : 18} height="4" rx="2" fill="#0b1220" />
+            <rect x={x - 4} y={y + 3} width={index % 2 ? 14 : 20} height="4" rx="2" fill="#0b1220" />
           </g>
         ))}
         <path

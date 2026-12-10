@@ -38,7 +38,8 @@ module.exports = ({ dir, outDir, port, mode, plugins }) => ({
     ],
   },
   optimization: { splitChunks: { chunks: 'async' } },
-  devtool: mode === 'production' ? 'source-map' : 'eval-cheap-module-source-map',
+  // Source maps are for development only, which keeps the published site small.
+  devtool: mode === 'production' ? false : 'eval-cheap-module-source-map',
   devServer: { port, headers: { 'Access-Control-Allow-Origin': '*' }, static: path.join(dir, 'public') },
   plugins: [
     new webpack.DefinePlugin({ 'process.env.API_URL': JSON.stringify(process.env.API_URL || '') }),

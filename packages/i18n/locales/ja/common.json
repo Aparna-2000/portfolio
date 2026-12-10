@@ -44,29 +44,34 @@
     "title": "Aparna Ramadass｜ソフトウェアエンジニア",
     "description": "ソフトウェアエンジニア Aparna Ramadass のポートフォリオ"
   },
-  "architecture": {
-    "title": "このサイトの仕組み",
-    "shell": "ホストシェル",
-    "shellDetail": "ルーティング、テーマ、言語",
-    "remote": "リモート：クラウドコンソール",
-    "remoteDetail": "Module Federationで必要なときに読み込み",
-    "api": "API層",
-    "apiDetail": "オンラインはモックAPI、ローカルはFastAPIとMySQL"
-  },
   "skills": {
-    "title": "主なスキル",
-    "core": "エンジニアリング",
+    "title": "スキル",
+    "languages": "言語",
+    "frontend": "フロントエンド",
+    "testing": "テスト",
+    "backend": "バックエンド",
+    "devops": "DevOpsとツール",
     "security": "サイバーセキュリティ",
     "microFrontends": "マイクロフロントエンド",
+    "components": "コンポーネント設計",
+    "localisation": "国際化（i18n）",
+    "crossBrowser": "クロスブラウザ対応",
     "cryptography": "暗号技術",
     "network": "ネットワークセキュリティ",
-    "cloud": "クラウドセキュリティ"
+    "cloud": "クラウドセキュリティ",
+    "pentest": "倫理的ハッキングと侵入テスト",
+    "forensics": "デジタルフォレンジック"
   },
   "education": {
     "title": "学歴",
     "btech": "コンピュータサイエンス工学士、PES大学",
     "msc": "サイバーセキュリティ修士、サリー大学",
-    "publication": "IEEE論文：IoTにおける中間者攻撃の検知と緩和"
+    "publication": "Detection and Mitigation of Man-in-the-Middle Attack in IoT through Alternate Routing",
+    "btechDetail": "ネットワーク・情報・IoTセキュリティ、データベース、データ構造、Web技術、ソフトウェア工学。",
+    "mscDetail": "セキュアシステムとアプリケーション、セキュリティアーキテクチャ、デジタルフォレンジック、ネットワークとクラウドのセキュリティ、サイバーガバナンス、倫理的ハッキング。",
+    "publicationLabel": "IEEE",
+    "publicationLink": "IEEE Xploreで読む",
+    "publicationTitle": "論文発表"
   },
   "highlights": {
     "services": "10以上",

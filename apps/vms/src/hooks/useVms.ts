@@ -3,6 +3,7 @@ import { vmApi } from '../api/vmApi';
 import type { Vm, VmStatus } from '../types';
 
 const STALE_TIME_MS = 30_000;
+const STATUS_KEY = ['vm-status'];
 
 export const vmsQuery = queryOptions({ queryKey: ['vms'], queryFn: vmApi.list, staleTime: STALE_TIME_MS });
 
@@ -15,19 +16,25 @@ export function useVmMutations() {
   const create = useMutation({ mutationFn: vmApi.create, onSuccess: invalidate });
   const remove = useMutation({ mutationFn: vmApi.remove, onSuccess: invalidate });
 
-  // Optimistic update: change the screen first, roll back if the server rejects it.
+  const patch = (id: number, status: Vm['status']) =>
+    client.setQueryData<Vm[]>(vmsQuery.queryKey, (list) =>
+      list?.map((vm) => (vm.id === id ? { ...vm, status } : vm)),
+    );
+
+  // Optimistic update: show the transition at once, then settle or roll back that one machine.
   const setStatus = useMutation({
+    mutationKey: STATUS_KEY,
     mutationFn: ({ id, status }: { id: number; status: VmStatus }) => vmApi.setStatus(id, status),
     onMutate: async ({ id, status }) => {
       await client.cancelQueries({ queryKey: vmsQuery.queryKey });
-      const previous = client.getQueryData<Vm[]>(vmsQuery.queryKey);
-      client.setQueryData<Vm[]>(vmsQuery.queryKey, (list) =>
-        list?.map((vm) => (vm.id === id ? { ...vm, status } : vm)),
-      );
+      const previous = client.getQueryData<Vm[]>(vmsQuery.queryKey)?.find((vm) => vm.id === id)?.status;
+      patch(id, status === 'running' ? 'starting' : 'stopping');
       return { previous };
     },
-    onError: (_error, _vars, context) => client.setQueryData(vmsQuery.queryKey, context?.previous),
-    onSettled: invalidate,
+    onSuccess: (vm) => patch(vm.id, vm.status),
+    onError: (_error, { id }, context) => context?.previous && patch(id, context.previous),
+    // Refetch only after the last change, so other transitions are not overwritten midway.
+    onSettled: () => (client.isMutating({ mutationKey: STATUS_KEY }) === 1 ? invalidate() : undefined),
   });
 
   return { create, remove, setStatus };

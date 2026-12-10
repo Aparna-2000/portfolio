@@ -4,7 +4,7 @@ const hooks = require('eslint-plugin-react-hooks');
 const i18next = require('eslint-plugin-i18next');
 
 module.exports = tseslint.config(
-  { ignores: ['**/dist/**', '**/mockServiceWorker.js', '**/webpack.config.js', 'cypress/**'] },
+  { ignores: ['**/dist/**', 'coverage/**', '**/mockServiceWorker.js', '**/webpack.config.js', 'cypress/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { files: ['**/*.{ts,tsx}'], plugins: { 'react-hooks': hooks }, rules: hooks.configs.recommended.rules },
@@ -20,6 +20,30 @@ module.exports = tseslint.config(
       ],
     },
   },
+  // Module control: import only what is used, and keep the host and remote independent.
+  {
+    files: ['apps/**/*.{ts,tsx}', 'packages/**/*.ts'],
+    rules: {
+      '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: ['@mui/material', '@mui/icons-material'].map((name) => ({
+            name,
+            message: 'Import the single module, for example @mui/material/Button.',
+          })),
+          patterns: [
+            {
+              group: ['**/apps/**', '../../shell/**', '../../vms/**', '../../../shell/**', '../../../vms/**'],
+              message: 'Apps share code only through packages or Module Federation.',
+            },
+          ],
+        },
+      ],
+    },
+  },
+  // Declaration files describe remote modules and need inline import() types.
+  { files: ['**/*.d.ts'], rules: { '@typescript-eslint/consistent-type-imports': 'off' } },
   // Fails the build if visible text is written directly in a component.
   {
     files: ['apps/**/*.tsx'],

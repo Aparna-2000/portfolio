@@ -11,8 +11,8 @@
     "CTA": "Try the live demo",
     "EMAIL": "Email me",
     "LINKEDIN": "LinkedIn",
-    "HEADLINE": "I build products that are easy to use and hard to break.",
-    "SUMMARY": "At Rakuten I worked across the frontend and the Python services behind it, with automated testing and micro-frontends. I also hold a Master's in Cyber Security."
+    "HEADLINE": "Building products that are easy to use and hard to break.",
+    "SUMMARY": "User interfaces for 10+ enterprise cloud services, from React and TypeScript to Python APIs. Backed by a Master's in Cyber Security."
   },
   "EXPERIENCE": {
     "TITLE": "Experience",
@@ -20,7 +20,7 @@
     "ASSOCIATE": {
       "ROLE": "Associate Software Engineer",
       "CLOUD_UI": "Interfaces for 10+ enterprise cloud services",
-      "CLOUD_UI_DETAIL": "Built React hooks based UIs for billing, monitoring and other services, managing state with Redux and React Query.",
+      "CLOUD_UI_DETAIL": "Built user interfaces with React hooks for billing, monitoring and other services, managing state with Redux and React Query.",
       "MICRO_FRONTEND": "Micro-frontend migration",
       "MICRO_FRONTEND_DETAIL": "Moved to a micro-frontend architecture to improve isolation between services.",
       "BACKEND": "Python services and data",

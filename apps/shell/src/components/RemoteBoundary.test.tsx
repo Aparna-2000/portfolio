@@ -29,7 +29,7 @@ it('shows an error with a retry action when the remote fails', async () => {
     </RemoteBoundary>,
   );
 
-  await user.click(await screen.findByRole('button'));
+  await user.click(screen.getByRole('button'));
 
   expect(screen.getByRole('alert')).toBeInTheDocument();
   expect(onRetry).toHaveBeenCalledTimes(1);
@@ -44,7 +44,7 @@ it('reloads the page on retry by default', async () => {
     </RemoteBoundary>,
   );
 
-  await user.click(await screen.findByRole('button'));
+  await user.click(screen.getByRole('button'));
 
   // jsdom cannot navigate, and says so, which shows that a reload was requested.
   expect(String(consoleError.mock.calls.flat())).toContain('Not implemented: navigation');

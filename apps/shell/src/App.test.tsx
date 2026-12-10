@@ -1,3 +1,4 @@
+import { TEXT } from '@portfolio/i18n/testText';
 import { initI18n } from '@portfolio/i18n';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { render, screen, waitFor } from '@testing-library/react';
@@ -15,8 +16,8 @@ jest.mock('vms/prefetch', () => ({ prefetchVms: () => mockPrefetch() }), { virtu
 // The home page also lists experience, so wait until its other sections have gone.
 const expectExperiencePage = () =>
   waitFor(() => {
-    expect(screen.queryByText('Academic journey')).not.toBeInTheDocument();
-    expect(screen.getByText('Associate Software Engineer')).toBeInTheDocument();
+    expect(screen.queryByText(TEXT.EDUCATION.TITLE)).not.toBeInTheDocument();
+    expect(screen.getByText(TEXT.EXPERIENCE.ASSOCIATE.ROLE)).toBeInTheDocument();
   });
 
 beforeAll(() => initI18n());
@@ -34,7 +35,7 @@ const renderAt = (path: string) =>
 it('shows the home page and sets the document title and language', async () => {
   renderAt('/');
 
-  expect(await screen.findByRole('heading', { level: 1, name: 'Aparna Ramadass' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: TEXT.HOME.TITLE })).toBeInTheDocument();
   await waitFor(() => expect(document.documentElement.lang).toBe('en'));
   expect(document.title).not.toBe('');
 });
@@ -43,10 +44,10 @@ it('opens the experience page and the remote console from the menu', async () =>
   const user = userEvent.setup();
   renderAt('/');
 
-  await user.click(await screen.findByRole('link', { name: 'Experience' }));
+  await user.click(screen.getByRole('link', { name: TEXT.NAV.EXPERIENCE }));
   await expectExperiencePage();
 
-  await user.click(screen.getByRole('link', { name: 'Cloud console demo' }));
+  await user.click(screen.getByRole('link', { name: TEXT.NAV.CONSOLE }));
   expect(await screen.findByText('remote console')).toBeInTheDocument();
 });
 
@@ -54,7 +55,7 @@ it('prefetches the remote on hover, before any click', async () => {
   const user = userEvent.setup();
   renderAt('/');
 
-  await user.hover(await screen.findByRole('link', { name: 'Cloud console demo' }));
+  await user.hover(screen.getByRole('link', { name: TEXT.NAV.CONSOLE }));
 
   await waitFor(() => expect(mockPrefetch).toHaveBeenCalled());
 });
@@ -64,8 +65,8 @@ it('stays usable when the remote cannot be prefetched', async () => {
   const user = userEvent.setup();
   renderAt('/');
 
-  await user.hover(await screen.findByRole('link', { name: 'Cloud console demo' }));
-  await user.click(screen.getByRole('link', { name: 'Experience' }));
+  await user.hover(screen.getByRole('link', { name: TEXT.NAV.CONSOLE }));
+  await user.click(screen.getByRole('link', { name: TEXT.NAV.EXPERIENCE }));
 
   await expectExperiencePage();
 });
@@ -74,13 +75,13 @@ it('switches between dark and light', async () => {
   const user = userEvent.setup();
   renderAt('/');
 
-  await user.click(await screen.findByRole('button', { name: 'Switch between light and dark' }));
+  await user.click(screen.getByRole('button', { name: TEXT.NAV.THEME }));
 
   expect(localStorage.getItem('color-mode')).toBe('light');
 });
 
-it('falls back to the home page for an unknown address', async () => {
+it('falls back to the home page for an unknown address', () => {
   renderAt('/no-such-page');
 
-  expect(await screen.findByRole('heading', { level: 1, name: 'Aparna Ramadass' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: TEXT.HOME.TITLE })).toBeInTheDocument();
 });

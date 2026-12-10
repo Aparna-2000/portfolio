@@ -1,26 +1,33 @@
+import TEXT from '../../packages/i18n/locales/en/common.json';
+import VM_TEXT from '../../packages/i18n/locales/en/vms.json';
+import JA_TEXT from '../../packages/i18n/locales/ja/common.json';
+import JA_VM_TEXT from '../../packages/i18n/locales/ja/vms.json';
+
+const fill = (template, values) => template.replace(/\{\{(\w+)\}\}/g, (_, key) => values[key]);
+
 describe('portfolio', () => {
   beforeEach(() => cy.visit('/'));
 
   it('creates, starts and deletes a virtual machine in the remote', () => {
-    cy.contains('a', 'Cloud console demo').click();
+    cy.contains('a', TEXT.NAV.CONSOLE).click();
     cy.contains('web-frontend');
     cy.get('input').first().type('api-server');
     cy.contains('[role="combobox"]', 'Intel Xeon').click();
     cy.contains('[role="option"]', 'AMD EPYC 9654').click();
-    cy.contains('button', 'Create').click();
+    cy.contains('button', VM_TEXT.CREATE).click();
     cy.contains('tr', 'api-server').should('contain', 'AMD EPYC 9654').and('contain', 'x86-64');
-    cy.contains('[role="alert"]', 'Virtual machine api-server created.')
+    cy.contains('[role="alert"]', fill(VM_TEXT.BANNER.CREATED, { name: 'api-server' }))
       .should('be.visible')
       .and('have.css', 'background-color', 'rgb(46, 125, 50)');
 
-    cy.get('[aria-label="Start api-server"]').click();
-    cy.contains('tr', 'api-server').should('contain', 'Starting');
-    cy.contains('tr', 'api-server').should('contain', 'Running');
-    cy.get('[aria-label="Stop api-server"]').should('exist');
+    cy.get(`[aria-label="${fill(VM_TEXT.START, { name: 'api-server' })}"]`).click();
+    cy.contains('tr', 'api-server').should('contain', VM_TEXT.STARTING);
+    cy.contains('tr', 'api-server').should('contain', VM_TEXT.RUNNING);
+    cy.get(`[aria-label="${fill(VM_TEXT.STOP, { name: 'api-server' })}"]`).should('exist');
 
-    cy.get('[aria-label="Delete api-server"]').click();
+    cy.get(`[aria-label="${fill(VM_TEXT.DELETE, { name: 'api-server' })}"]`).click();
     cy.contains('td', 'api-server').should('not.exist');
-    cy.contains('[role="alert"]', 'Virtual machine api-server deleted.')
+    cy.contains('[role="alert"]', fill(VM_TEXT.BANNER.DELETED, { name: 'api-server' }))
       .should('be.visible')
       .and('have.css', 'background-color', 'rgb(211, 47, 47)');
     // The banner has no timer: it is still there later and leaves only when dismissed.
@@ -32,9 +39,9 @@ describe('portfolio', () => {
 
   it('switches language and back', () => {
     cy.contains('button', 'Japanese').click();
-    cy.contains('職務経歴');
+    cy.contains(JA_TEXT.EXPERIENCE.TITLE);
     cy.contains('button', 'English').click();
-    cy.contains('Experience');
+    cy.contains(TEXT.NAV.EXPERIENCE);
   });
 
   it('highlights a selected skill', () => {
@@ -43,7 +50,7 @@ describe('portfolio', () => {
   });
 
   it('switches to the light theme', () => {
-    cy.get('[aria-label="Switch between light and dark"]').click();
+    cy.get(`[aria-label="${TEXT.NAV.THEME}"]`).click();
     cy.get('body').should('have.css', 'background-color', 'rgb(247, 248, 245)');
   });
 
@@ -56,8 +63,8 @@ describe('portfolio', () => {
   });
 
   it('links to the IEEE publication', () => {
-    cy.contains('h2', 'Publication');
-    cy.contains('a', 'Read on IEEE Xplore').should(
+    cy.contains('h2', TEXT.EDUCATION.PUBLICATION_TITLE);
+    cy.contains('a', TEXT.EDUCATION.PUBLICATION_LINK).should(
       'have.attr',
       'href',
       'https://ieeexplore.ieee.org/document/9753832',
@@ -71,9 +78,9 @@ describe('portfolio', () => {
   ].forEach(({ screen, width, share }) => {
     it(`fits the page and the banner to a ${screen} screen`, () => {
       cy.viewport(width, 800);
-      cy.contains('a', 'Cloud console demo').click();
+      cy.contains('a', TEXT.NAV.CONSOLE).click();
       cy.get('input').first().type('api-server');
-      cy.contains('button', 'Create').click();
+      cy.contains('button', VM_TEXT.CREATE).click();
       // A scrollbar narrows the usable width, so measure the page rather than assume the viewport.
       cy.document().then((doc) => {
         const usable = doc.documentElement.clientWidth;
@@ -87,24 +94,24 @@ describe('portfolio', () => {
 
   const addName = (name) => {
     cy.get('input').first().type(name);
-    cy.contains('button', 'Create').click();
+    cy.contains('button', VM_TEXT.CREATE).click();
   };
   const openConsole = () => {
-    cy.contains('a', 'Cloud console demo').click();
+    cy.contains('a', TEXT.NAV.CONSOLE).click();
     cy.contains('billing-worker');
   };
 
   it('rejects an invalid name and creates nothing', () => {
     openConsole();
     addName('AB');
-    cy.contains('Use 3 to 30 lowercase letters');
+    cy.contains(VM_TEXT.VALIDATION.FORMAT);
     cy.get('tbody tr').should('have.length', 2);
   });
 
   it('rejects a name that is already in use', () => {
     openConsole();
     addName('web-frontend');
-    cy.contains('That name is already in use.');
+    cy.contains(VM_TEXT.VALIDATION.DUPLICATE);
     cy.get('tbody tr').should('have.length', 2);
   });
 
@@ -113,8 +120,8 @@ describe('portfolio', () => {
     cy.contains('[role="combobox"]', 'Intel Xeon').click();
     cy.contains('[role="option"]', 'Ampere Altra').click();
     cy.get('[role="listbox"]').should('not.exist');
-    cy.contains('[role="combobox"]', 'Small').click();
-    cy.contains('[role="option"]', 'Large').click();
+    cy.contains('[role="combobox"]', VM_TEXT.SIZES.SMALL).click();
+    cy.contains('[role="option"]', VM_TEXT.SIZES.LARGE).click();
     cy.get('[role="listbox"]').should('not.exist');
     addName('ml-worker');
     cy.contains('tr', 'ml-worker').should('contain', 'ARM64').and('contain', '8 vCPU');
@@ -122,32 +129,32 @@ describe('portfolio', () => {
 
   it('shows Stopping and then Stopped', () => {
     openConsole();
-    cy.get('[aria-label="Stop web-frontend"]').click();
-    cy.contains('tr', 'web-frontend').should('contain', 'Stopping');
-    cy.contains('tr', 'web-frontend').should('contain', 'Stopped');
+    cy.get(`[aria-label="${fill(VM_TEXT.STOP, { name: 'web-frontend' })}"]`).click();
+    cy.contains('tr', 'web-frontend').should('contain', VM_TEXT.STOPPING);
+    cy.contains('tr', 'web-frontend').should('contain', VM_TEXT.STOPPED);
   });
 
   it('shows the empty state after every machine is deleted', () => {
     openConsole();
-    cy.get('[aria-label="Delete web-frontend"]').click();
+    cy.get(`[aria-label="${fill(VM_TEXT.DELETE, { name: 'web-frontend' })}"]`).click();
     cy.contains('td', 'web-frontend').should('not.exist');
-    cy.get('[aria-label="Delete billing-worker"]').click();
-    cy.contains('No virtual machines yet.');
+    cy.get(`[aria-label="${fill(VM_TEXT.DELETE, { name: 'billing-worker' })}"]`).click();
+    cy.contains(VM_TEXT.EMPTY);
   });
 
   it('opens the experience page from the menu', () => {
-    cy.contains('a', 'Experience').click();
-    cy.contains('Academic journey').should('not.exist');
-    cy.contains('Associate Software Engineer');
+    cy.contains('a', TEXT.NAV.EXPERIENCE).click();
+    cy.contains(TEXT.EDUCATION.TITLE).should('not.exist');
+    cy.contains(TEXT.EXPERIENCE.ASSOCIATE.ROLE);
   });
 
   it('shows the home page for an unknown address', () => {
     cy.visit('/#/no-such-page');
-    cy.contains('h1', 'Aparna Ramadass');
+    cy.contains('h1', TEXT.HOME.TITLE);
   });
 
   it('remembers the light theme after a reload', () => {
-    cy.get('[aria-label="Switch between light and dark"]').click();
+    cy.get(`[aria-label="${TEXT.NAV.THEME}"]`).click();
     cy.reload();
     cy.get('body').should('have.css', 'background-color', 'rgb(247, 248, 245)');
   });
@@ -155,8 +162,8 @@ describe('portfolio', () => {
   it('shows the demo in Japanese', () => {
     cy.contains('button', 'Japanese').click();
     cy.get('a[href="#/console"]').first().click();
-    cy.contains('仮想マシン');
-    cy.contains('実行中');
+    cy.contains(JA_VM_TEXT.TITLE);
+    cy.contains(JA_VM_TEXT.RUNNING);
   });
 });
 
@@ -166,8 +173,8 @@ describe('portfolio when the demo cannot be downloaded', () => {
     cy.on('uncaught:exception', () => false);
     cy.intercept('GET', '**/remotes/vms/remoteEntry.js*', { statusCode: 500 });
     cy.visit('/#/console');
-    cy.contains('The demo could not be loaded.');
-    cy.contains('a', 'Experience').click();
-    cy.contains('Associate Software Engineer');
+    cy.contains(TEXT.REMOTE.ERROR);
+    cy.contains('a', TEXT.NAV.EXPERIENCE).click();
+    cy.contains(TEXT.EXPERIENCE.ASSOCIATE.ROLE);
   });
 });

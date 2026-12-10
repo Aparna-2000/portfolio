@@ -1,3 +1,4 @@
+import { VM_TEXT, JA_VM_TEXT, fill } from '@portfolio/i18n/testText';
 import { initI18n } from '@portfolio/i18n';
 import { handlers, resetVms } from '@portfolio/mocks';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -31,19 +32,18 @@ it('lists, creates and deletes a virtual machine', async () => {
   renderConsole();
   expect(await screen.findByText('web-frontend')).toBeInTheDocument();
 
-  await user.type(screen.getByLabelText('Name'), 'api-server');
-  await user.click(screen.getByRole('button', { name: 'Create' }));
+  await user.type(screen.getByLabelText(VM_TEXT.NAME), 'api-server');
+  await user.click(screen.getByRole('button', { name: VM_TEXT.CREATE }));
   expect(await screen.findByText('api-server')).toBeInTheDocument();
 
-  await user.click(screen.getByRole('button', { name: 'Delete api-server' }));
-  await screen.findByText('web-frontend');
-  expect(screen.queryByText('api-server')).not.toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: fill(VM_TEXT.DELETE, { name: 'api-server' }) }));
+  await waitFor(() => expect(screen.queryByText('api-server')).not.toBeInTheDocument());
 });
 
 it('shows an error state when the API fails', async () => {
   server.use(http.get('*/api/vms', () => new HttpResponse(null, { status: 500 })));
   renderConsole();
-  expect(await screen.findByText('Could not load virtual machines.')).toBeInTheDocument();
+  expect(await screen.findByText(VM_TEXT.LOAD_ERROR)).toBeInTheDocument();
 });
 
 it('shows a green banner on create and a red banner on delete', async () => {
@@ -51,15 +51,15 @@ it('shows a green banner on create and a red banner on delete', async () => {
   renderConsole();
   await screen.findByText('web-frontend');
 
-  await user.type(screen.getByLabelText('Name'), 'api-server');
-  await user.click(screen.getByRole('button', { name: 'Create' }));
+  await user.type(screen.getByLabelText(VM_TEXT.NAME), 'api-server');
+  await user.click(screen.getByRole('button', { name: VM_TEXT.CREATE }));
   const created = await screen.findByRole('alert');
-  expect(created).toHaveTextContent('Virtual machine api-server created.');
+  expect(created).toHaveTextContent(fill(VM_TEXT.BANNER.CREATED, { name: 'api-server' }));
   expect(created).toHaveStyle({ backgroundColor: '#2e7d32' });
 
-  await user.click(screen.getByRole('button', { name: 'Delete api-server' }));
-  const deleted = await screen.findByText('Virtual machine api-server deleted.');
-  expect(deleted.closest('[role="alert"]')).toHaveStyle({ backgroundColor: '#d32f2f' });
+  await user.click(screen.getByRole('button', { name: fill(VM_TEXT.DELETE, { name: 'api-server' }) }));
+  expect(await screen.findByText(fill(VM_TEXT.BANNER.DELETED, { name: 'api-server' }))).toBeInTheDocument();
+  expect(screen.getByRole('alert')).toHaveStyle({ backgroundColor: '#d32f2f' });
 
   await user.click(screen.getByRole('button', { name: 'Close' }));
   expect(screen.queryByRole('alert')).not.toBeInTheDocument();
@@ -71,10 +71,10 @@ it('shows no success banner when the delete fails', async () => {
   renderConsole();
   await screen.findByText('web-frontend');
 
-  await user.click(screen.getByRole('button', { name: 'Delete web-frontend' }));
+  await user.click(screen.getByRole('button', { name: fill(VM_TEXT.DELETE, { name: 'web-frontend' }) }));
 
-  expect(await screen.findByText('The change could not be saved.')).toBeInTheDocument();
-  expect(screen.queryByText('Virtual machine web-frontend deleted.')).not.toBeInTheDocument();
+  expect(await screen.findByText(VM_TEXT.SAVE_ERROR)).toBeInTheDocument();
+  expect(screen.queryByText(fill(VM_TEXT.BANNER.DELETED, { name: 'web-frontend' }))).not.toBeInTheDocument();
 });
 
 it('creates a machine with the chosen processor and size', async () => {
@@ -82,33 +82,38 @@ it('creates a machine with the chosen processor and size', async () => {
   renderConsole();
   await screen.findByText('web-frontend');
 
-  await user.type(screen.getByLabelText('Name'), 'ml-worker');
-  await user.click(screen.getByRole('combobox', { name: 'Processor' }));
+  await user.type(screen.getByLabelText(VM_TEXT.NAME), 'ml-worker');
+  await user.click(screen.getByRole('combobox', { name: VM_TEXT.CPU }));
   await user.click(screen.getByRole('option', { name: 'Ampere Altra Q80-30 (ARM64)' }));
-  await user.click(screen.getByRole('combobox', { name: 'Size' }));
-  await user.click(screen.getByRole('option', { name: 'Large: 8 vCPU, 16 GB RAM' }));
-  await user.click(screen.getByRole('button', { name: 'Create' }));
+  await user.click(screen.getByRole('combobox', { name: VM_TEXT.SIZE }));
+  await user.click(
+    screen.getByRole('option', {
+      name: fill(VM_TEXT.SIZE_SPEC, { label: VM_TEXT.SIZES.LARGE, vcpu: 8, memory: 16 }),
+    }),
+  );
+  await user.click(screen.getByRole('button', { name: VM_TEXT.CREATE }));
 
-  const row = (await screen.findByText('ml-worker')).closest('tr');
+  const row = await screen.findByRole('row', { name: /ml-worker/ });
   expect(row).toHaveTextContent('Ampere Altra Q80-30');
   expect(row).toHaveTextContent('ARM64');
-  expect(row).toHaveTextContent('Large: 8 vCPU, 16 GB RAM');
+  expect(row).toHaveTextContent(fill(VM_TEXT.SIZE_SPEC, { label: VM_TEXT.SIZES.LARGE, vcpu: 8, memory: 16 }));
 });
 
 it('shows starting and stopping while a machine changes state', async () => {
   const user = userEvent.setup();
   renderConsole();
-  await screen.findByText('billing-worker');
-  const row = screen.getByText('billing-worker').closest('tr')!;
+  const row = await screen.findByRole('row', { name: /billing-worker/ });
 
-  await user.click(screen.getByRole('button', { name: 'Start billing-worker' }));
-  await waitFor(() => expect(row).toHaveTextContent('Starting'));
-  expect(screen.getByRole('button', { name: 'Delete billing-worker' })).toBeDisabled();
-  await waitFor(() => expect(row).toHaveTextContent('Running'), { timeout: 3000 });
+  await user.click(screen.getByRole('button', { name: fill(VM_TEXT.START, { name: 'billing-worker' }) }));
+  await waitFor(() => expect(row).toHaveTextContent(VM_TEXT.STARTING));
+  expect(
+    screen.getByRole('button', { name: fill(VM_TEXT.DELETE, { name: 'billing-worker' }) }),
+  ).toBeDisabled();
+  await waitFor(() => expect(row).toHaveTextContent(VM_TEXT.RUNNING), { timeout: 3000 });
 
-  await user.click(screen.getByRole('button', { name: 'Stop billing-worker' }));
-  await waitFor(() => expect(row).toHaveTextContent('Stopping'));
-  await waitFor(() => expect(row).toHaveTextContent('Stopped'), { timeout: 3000 });
+  await user.click(screen.getByRole('button', { name: fill(VM_TEXT.STOP, { name: 'billing-worker' }) }));
+  await waitFor(() => expect(row).toHaveTextContent(VM_TEXT.STOPPING));
+  await waitFor(() => expect(row).toHaveTextContent(VM_TEXT.STOPPED), { timeout: 3000 });
 }, 10_000);
 
 it('restores the previous state when starting fails', async () => {
@@ -117,24 +122,24 @@ it('restores the previous state when starting fails', async () => {
   renderConsole();
   await screen.findByText('billing-worker');
 
-  await user.click(screen.getByRole('button', { name: 'Start billing-worker' }));
+  await user.click(screen.getByRole('button', { name: fill(VM_TEXT.START, { name: 'billing-worker' }) }));
 
-  expect(await screen.findByText('The change could not be saved.')).toBeInTheDocument();
-  expect(screen.getByText('billing-worker').closest('tr')).toHaveTextContent('Stopped');
+  expect(await screen.findByText(VM_TEXT.SAVE_ERROR)).toBeInTheDocument();
+  expect(screen.getByRole('row', { name: /billing-worker/ })).toHaveTextContent(VM_TEXT.STOPPED);
 });
 
 it('blocks an invalid or duplicate name and explains why', async () => {
   const user = userEvent.setup();
   renderConsole();
   await screen.findByText('web-frontend');
-  const name = screen.getByLabelText('Name');
-  const create = screen.getByRole('button', { name: 'Create' });
+  const name = screen.getByLabelText(VM_TEXT.NAME);
+  const create = screen.getByRole('button', { name: VM_TEXT.CREATE });
 
   await user.click(create);
-  expect(screen.getByText(/Use 3 to 30 lowercase letters/)).toBeInTheDocument();
+  expect(screen.getByText(VM_TEXT.VALIDATION.FORMAT)).toBeInTheDocument();
 
   await user.type(name, 'web-frontend');
-  expect(screen.getByText('That name is already in use.')).toBeInTheDocument();
+  expect(screen.getByText(VM_TEXT.VALIDATION.DUPLICATE)).toBeInTheDocument();
   await user.click(create);
   expect(screen.getAllByRole('row')).toHaveLength(3);
 });
@@ -145,19 +150,21 @@ it('keeps the typed name and reports the error when create fails', async () => {
   renderConsole();
   await screen.findByText('web-frontend');
 
-  await user.type(screen.getByLabelText('Name'), 'api-server{Enter}');
+  await user.type(screen.getByLabelText(VM_TEXT.NAME), 'api-server{Enter}');
 
-  expect(await screen.findByText('The change could not be saved.')).toBeInTheDocument();
-  expect(screen.getByLabelText('Name')).toHaveValue('api-server');
+  expect(await screen.findByText(VM_TEXT.SAVE_ERROR)).toBeInTheDocument();
+  expect(screen.getByLabelText(VM_TEXT.NAME)).toHaveValue('api-server');
 });
 
 it('shows the empty state after the last machine is deleted', async () => {
   const user = userEvent.setup();
   renderConsole();
-  await user.click(await screen.findByRole('button', { name: 'Delete web-frontend' }));
-  await user.click(await screen.findByRole('button', { name: 'Delete billing-worker' }));
+  await user.click(
+    await screen.findByRole('button', { name: fill(VM_TEXT.DELETE, { name: 'web-frontend' }) }),
+  );
+  await user.click(screen.getByRole('button', { name: fill(VM_TEXT.DELETE, { name: 'billing-worker' }) }));
 
-  expect(await screen.findByText('No virtual machines yet.')).toBeInTheDocument();
+  expect(await screen.findByText(VM_TEXT.EMPTY)).toBeInTheDocument();
 });
 
 it('recovers when Retry is chosen after a failed load', async () => {
@@ -165,7 +172,7 @@ it('recovers when Retry is chosen after a failed load', async () => {
   const user = userEvent.setup();
   renderConsole();
 
-  await user.click(await screen.findByRole('button', { name: 'Retry' }));
+  await user.click(await screen.findByRole('button', { name: VM_TEXT.RETRY }));
 
   expect(await screen.findByText('web-frontend')).toBeInTheDocument();
 });
@@ -175,13 +182,13 @@ it('settles two machines that change state at the same time', async () => {
   renderConsole();
   await screen.findByText('web-frontend');
 
-  await user.click(screen.getByRole('button', { name: 'Stop web-frontend' }));
-  await user.click(screen.getByRole('button', { name: 'Start billing-worker' }));
+  await user.click(screen.getByRole('button', { name: fill(VM_TEXT.STOP, { name: 'web-frontend' }) }));
+  await user.click(screen.getByRole('button', { name: fill(VM_TEXT.START, { name: 'billing-worker' }) }));
 
   await waitFor(
     () => {
-      expect(screen.getByText('web-frontend').closest('tr')).toHaveTextContent('Stopped');
-      expect(screen.getByText('billing-worker').closest('tr')).toHaveTextContent('Running');
+      expect(screen.getByRole('row', { name: /web-frontend/ })).toHaveTextContent(VM_TEXT.STOPPED);
+      expect(screen.getByRole('row', { name: /billing-worker/ })).toHaveTextContent(VM_TEXT.RUNNING);
     },
     { timeout: 4000 },
   );
@@ -190,12 +197,14 @@ it('settles two machines that change state at the same time', async () => {
 it('replaces the banner with the latest message', async () => {
   const user = userEvent.setup();
   renderConsole();
-  await user.click(await screen.findByRole('button', { name: 'Delete web-frontend' }));
-  await screen.findByText('Virtual machine web-frontend deleted.');
+  await user.click(
+    await screen.findByRole('button', { name: fill(VM_TEXT.DELETE, { name: 'web-frontend' }) }),
+  );
+  await screen.findByText(fill(VM_TEXT.BANNER.DELETED, { name: 'web-frontend' }));
 
-  await user.type(screen.getByLabelText('Name'), 'api-server{Enter}');
+  await user.type(screen.getByLabelText(VM_TEXT.NAME), 'api-server{Enter}');
 
-  expect(await screen.findByText('Virtual machine api-server created.')).toBeInTheDocument();
+  expect(await screen.findByText(fill(VM_TEXT.BANNER.CREATED, { name: 'api-server' }))).toBeInTheDocument();
   expect(screen.getAllByRole('alert')).toHaveLength(1);
 });
 
@@ -203,7 +212,7 @@ it('shows the console in Japanese', async () => {
   await i18n.changeLanguage('ja');
   renderConsole();
 
-  expect(await screen.findByRole('heading', { name: '仮想マシン' })).toBeInTheDocument();
-  expect(screen.getByText('実行中')).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: JA_VM_TEXT.TITLE })).toBeInTheDocument();
+  expect(screen.getByText(JA_VM_TEXT.RUNNING)).toBeInTheDocument();
   await act(() => i18n.changeLanguage('en'));
 });

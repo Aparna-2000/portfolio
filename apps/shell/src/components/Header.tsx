@@ -6,7 +6,7 @@ import AppBar from '@mui/material/AppBar';
 import Button from '@mui/material/Button';
 import Toolbar from '@mui/material/Toolbar';
 import { useQueryClient } from '@tanstack/react-query';
-import { useTranslation } from 'react-i18next';
+import { useText } from '@portfolio/i18n/useText';
 import { NavLink } from 'react-router-dom';
 import { LanguageSwitch } from './LanguageSwitch';
 
@@ -16,7 +16,7 @@ interface Props {
 }
 
 export function Header({ mode, onToggleMode }: Props) {
-  const { t } = useTranslation();
+  const text = useText();
   const client = useQueryClient();
 
   // Download the remote and its data on hover, before the click.
@@ -33,15 +33,15 @@ export function Header({ mode, onToggleMode }: Props) {
     >
       <Toolbar component="nav" sx={{ gap: 1, flexWrap: 'wrap' }}>
         <Button color="inherit" component={NavLink} to="/">
-          {t('nav.home')}
+          {text.NAV_HOME}
         </Button>
         <Button color="inherit" component={NavLink} to="/experience">
-          {t('nav.experience')}
+          {text.NAV_EXPERIENCE}
         </Button>
         <Button color="inherit" component={NavLink} to="/console" onMouseEnter={prefetch} onFocus={prefetch}>
-          {t('nav.console')}
+          {text.NAV_CONSOLE}
         </Button>
-        <IconButton color="inherit" aria-label={t('nav.theme')} onClick={onToggleMode} sx={{ ml: 'auto' }}>
+        <IconButton color="inherit" aria-label={text.NAV_THEME} onClick={onToggleMode} sx={{ ml: 'auto' }}>
           {mode === 'dark' ? <LightModeIcon /> : <DarkModeIcon />}
         </IconButton>
         <LanguageSwitch />

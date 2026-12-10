@@ -3,7 +3,7 @@ module.exports = {
   // The build fails if any of these drop below 90%.
   collectCoverageFrom: [
     'apps/*/src/**/*.{ts,tsx}',
-    'packages/**/*.ts',
+    'packages/**/*.{ts,tsx}',
     '!**/node_modules/**',
     '!**/*.d.ts',
     '!**/*.test.{ts,tsx}',

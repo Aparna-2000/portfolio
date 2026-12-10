@@ -1,13 +1,13 @@
 import { useEffect } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useText } from '@portfolio/i18n/useText';
 
 /** Keeps the page language, title and description in step with the chosen language. */
 export function useDocumentLanguage() {
-  const { t, i18n } = useTranslation();
+  const text = useText();
 
   useEffect(() => {
-    document.documentElement.lang = i18n.language;
-    document.title = t('meta.title');
-    document.querySelector('meta[name="description"]')?.setAttribute('content', t('meta.description'));
-  }, [t, i18n.language]);
+    document.documentElement.lang = text.LANGUAGE;
+    document.title = text.PAGE_TITLE;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', text.PAGE_DESCRIPTION);
+  }, [text.LANGUAGE, text.PAGE_TITLE, text.PAGE_DESCRIPTION]);
 }

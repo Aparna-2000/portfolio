@@ -3,7 +3,7 @@ import Button from '@mui/material/Button';
 import Skeleton from '@mui/material/Skeleton';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useVmText } from '@portfolio/i18n/useVmText';
 import { CreateVmForm } from './components/CreateVmForm';
 import { NotificationBanner } from './components/NotificationBanner';
 import { VmTable } from './components/VmTable';
@@ -12,7 +12,7 @@ import { useVmMutations, useVms } from './hooks/useVms';
 
 /** Container: connects data hooks to presentation components. */
 export default function VmConsole() {
-  const { t } = useTranslation('vms');
+  const text = useVmText();
   const { data, isPending, isError, refetch } = useVms();
   const { create, remove, setStatus } = useVmMutations();
 
@@ -21,8 +21,8 @@ export default function VmConsole() {
   if (isPending) return <Skeleton variant="rounded" height={240} />;
   if (isError) {
     return (
-      <Alert severity="error" action={<Button onClick={() => refetch()}>{t('retry')}</Button>}>
-        {t('loadError')}
+      <Alert severity="error" action={<Button onClick={() => refetch()}>{text.RETRY}</Button>}>
+        {text.LOAD_ERROR}
       </Alert>
     );
   }
@@ -30,10 +30,10 @@ export default function VmConsole() {
   return (
     <Stack spacing={3}>
       <Typography variant="h4" component="h1">
-        {t('title')}
+        {text.TITLE}
       </Typography>
       {(create.isError || remove.isError || setStatus.isError) && (
-        <Alert severity="error">{t('saveError')}</Alert>
+        <Alert severity="error">{text.SAVE_ERROR}</Alert>
       )}
       <CreateVmForm
         existing={data.map((vm) => vm.name)}
@@ -48,7 +48,7 @@ export default function VmConsole() {
         }
       />
       {data.length === 0 ? (
-        <Typography>{t('empty')}</Typography>
+        <Typography>{text.EMPTY}</Typography>
       ) : (
         <VmTable
           vms={data}

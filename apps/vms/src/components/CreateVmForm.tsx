@@ -2,7 +2,7 @@ import Button from '@mui/material/Button';
 import MenuItem from '@mui/material/MenuItem';
 import Stack from '@mui/material/Stack';
 import TextField from '@mui/material/TextField';
-import { useTranslation } from 'react-i18next';
+import { useVmText } from '@portfolio/i18n/useVmText';
 import { useVmForm } from '../hooks/useVmForm';
 import { CPU_PROFILES, type NewVm, SIZE_SPECS, VM_CPUS, VM_SIZES, type VmCpu, type VmSize } from '../types';
 
@@ -13,7 +13,7 @@ interface Props {
 }
 
 export function CreateVmForm({ existing, busy, onCreate }: Props) {
-  const { t } = useTranslation('vms');
+  const text = useVmText();
   const { name, setName, cpu, setCpu, size, setSize, error, submit } = useVmForm(existing, onCreate);
 
   return (
@@ -26,16 +26,16 @@ export function CreateVmForm({ existing, busy, onCreate }: Props) {
       sx={{ alignItems: 'flex-start' }}
     >
       <TextField
-        label={t('name')}
+        label={text.NAME}
         value={name}
         onChange={(event) => setName(event.target.value)}
         error={Boolean(error)}
-        helperText={error ? t(`validation.${error}`) : ' '}
+        helperText={error ? text.validation(error) : ' '}
         sx={{ flex: 1, width: '100%' }}
       />
       <TextField
         select
-        label={t('cpu')}
+        label={text.PROCESSOR}
         value={cpu}
         onChange={(event) => setCpu(event.target.value as VmCpu)}
         sx={{ width: { xs: '100%', md: 320 } }}
@@ -48,19 +48,19 @@ export function CreateVmForm({ existing, busy, onCreate }: Props) {
       </TextField>
       <TextField
         select
-        label={t('size')}
+        label={text.SIZE}
         value={size}
         onChange={(event) => setSize(event.target.value as VmSize)}
         sx={{ width: { xs: '100%', md: 280 } }}
       >
         {VM_SIZES.map((option) => (
           <MenuItem key={option} value={option}>
-            {t('sizeSpec', { label: t(`sizes.${option}`), ...SIZE_SPECS[option] })}
+            {text.sizeSpec(option, SIZE_SPECS[option])}
           </MenuItem>
         ))}
       </TextField>
       <Button type="submit" variant="contained" disabled={busy} sx={{ height: 56 }}>
-        {t('create')}
+        {text.CREATE}
       </Button>
     </Stack>
   );

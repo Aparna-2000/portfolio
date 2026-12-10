@@ -11,7 +11,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useVmText } from '@portfolio/i18n/useVmText';
 import { CPU_PROFILES, SIZE_SPECS, type Vm } from '../types';
 
 // Green when running, amber while changing, grey when stopped.
@@ -28,18 +28,18 @@ interface Props {
   onDelete: (vm: Vm) => void;
 }
 
-const COLUMN_KEYS = ['name', 'cpu', 'size', 'status', 'actions'] as const;
+const COLUMN_KEYS = ['NAME', 'CPU', 'SIZE', 'STATUS', 'ACTIONS'] as const;
 
 /** Presentation only: receives data and reports events. */
 export function VmTable({ vms, onToggle, onDelete }: Props) {
-  const { t } = useTranslation('vms');
+  const text = useVmText();
   return (
     <TableContainer>
       <Table size="small">
         <TableHead>
           <TableRow>
             {COLUMN_KEYS.map((key) => (
-              <TableCell key={key}>{t(key)}</TableCell>
+              <TableCell key={key}>{text.column(key)}</TableCell>
             ))}
           </TableRow>
         </TableHead>
@@ -56,30 +56,24 @@ export function VmTable({ vms, onToggle, onDelete }: Props) {
                     {CPU_PROFILES[vm.cpu].arch}
                   </Typography>
                 </TableCell>
-                <TableCell>
-                  {t('sizeSpec', { label: t(`sizes.${vm.size}`), ...SIZE_SPECS[vm.size] })}
-                </TableCell>
+                <TableCell>{text.sizeSpec(vm.size, SIZE_SPECS[vm.size])}</TableCell>
                 <TableCell>
                   <Chip
                     size="small"
                     color={STATUS_COLORS[vm.status]}
                     icon={busy ? <CircularProgress size={12} color="inherit" /> : undefined}
-                    label={t(vm.status)}
+                    label={text.status(vm.status)}
                   />
                 </TableCell>
                 <TableCell sx={{ whiteSpace: 'nowrap' }}>
                   <IconButton
-                    aria-label={t(isOn ? 'stop' : 'start', { name: vm.name })}
+                    aria-label={isOn ? text.stop(vm.name) : text.start(vm.name)}
                     disabled={busy}
                     onClick={() => onToggle(vm)}
                   >
                     {isOn ? <StopIcon /> : <PlayArrowIcon />}
                   </IconButton>
-                  <IconButton
-                    disabled={busy}
-                    aria-label={t('delete', { name: vm.name })}
-                    onClick={() => onDelete(vm)}
-                  >
+                  <IconButton disabled={busy} aria-label={text.remove(vm.name)} onClick={() => onDelete(vm)}>
                     <DeleteIcon />
                   </IconButton>
                 </TableCell>

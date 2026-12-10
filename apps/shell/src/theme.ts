@@ -13,6 +13,28 @@ export const createAppTheme = (mode: PaletteMode) => {
         : { default: '#f7f8f5', paper: '#ffffff' },
     },
     shape: { borderRadius: 12 },
-    typography: { button: { textTransform: 'none', fontWeight: 600 } },
+    // Text sizes and weights are set once here. Screens only state what differs.
+    typography: {
+      h1: {
+        fontSize: '3.25rem',
+        fontWeight: 900,
+        lineHeight: 1.05,
+        '@media (min-width:900px)': { fontSize: '5.5rem' },
+      },
+      h4: { fontWeight: 700 },
+      h5: { fontWeight: 700 },
+      h6: { fontWeight: 600 },
+      subtitle1: { fontWeight: 700 },
+      overline: { fontSize: '1.75rem', fontWeight: 800, letterSpacing: 2, lineHeight: 1.3 },
+      button: { textTransform: 'none', fontWeight: 600 },
+    },
+    components: {
+      // Default HTML element for each text style.
+      MuiTypography: {
+        defaultProps: {
+          variantMapping: { h4: 'h2', h5: 'h3', h6: 'h3', subtitle1: 'h4', overline: 'p' },
+        },
+      },
+    },
   });
 };

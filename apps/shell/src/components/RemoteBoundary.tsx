@@ -1,7 +1,16 @@
 import Alert from '@mui/material/Alert';
 import Button from '@mui/material/Button';
 import { Component, type ReactNode } from 'react';
-import { Translation } from 'react-i18next';
+import { useText } from '@portfolio/i18n/useText';
+
+function RemoteError({ onRetry }: { onRetry: () => void }) {
+  const text = useText();
+  return (
+    <Alert severity="error" action={<Button onClick={onRetry}>{text.RELOAD}</Button>}>
+      {text.DEMO_LOAD_ERROR}
+    </Alert>
+  );
+}
 
 /** Keeps the shell usable when a remote cannot be loaded. */
 export class RemoteBoundary extends Component<
@@ -14,21 +23,6 @@ export class RemoteBoundary extends Component<
   }
   render() {
     if (!this.state.failed) return this.props.children;
-    return (
-      <Translation>
-        {(t) => (
-          <Alert
-            severity="error"
-            action={
-              <Button onClick={this.props.onRetry ?? (() => window.location.reload())}>
-                {t('remote.retry')}
-              </Button>
-            }
-          >
-            {t('remote.error')}
-          </Alert>
-        )}
-      </Translation>
-    );
+    return <RemoteError onRetry={this.props.onRetry ?? (() => window.location.reload())} />;
   }
 }

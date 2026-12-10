@@ -6,23 +6,21 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useText } from '@portfolio/i18n/useText';
 import { IconBadge } from './IconBadge';
 import { PublicationCard } from './PublicationCard';
 
 // Shown in the order studied, without dates.
 const DEGREES = [
-  { id: 'btech', Graphic: SchoolIcon },
-  { id: 'msc', Graphic: SecurityIcon },
+  { id: 'BTECH', Graphic: SchoolIcon },
+  { id: 'MSC', Graphic: SecurityIcon },
 ];
 
 export function EducationSection() {
-  const { t } = useTranslation();
+  const text = useText();
   return (
     <Stack component="section" spacing={3}>
-      <Typography variant="h4" component="h2" sx={{ fontWeight: 700 }}>
-        {t('education.title')}
-      </Typography>
+      <Typography variant="h4">{text.ACADEMIC_JOURNEY}</Typography>
       <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>
         {DEGREES.map((degree) => (
           <Card
@@ -39,8 +37,8 @@ export function EducationSection() {
                   <degree.Graphic />
                 </IconBadge>
               </Box>
-              <Typography variant="h6" component="h3" gutterBottom>
-                {t(`education.${degree.id}`)}
+              <Typography variant="h6" gutterBottom>
+                {text.degree(degree.id)}
               </Typography>
               <Stack
                 direction="row"
@@ -49,18 +47,18 @@ export function EducationSection() {
               >
                 <PlaceIcon fontSize="small" />
                 <Typography variant="body2" sx={{ fontWeight: 600 }}>
-                  {t(`education.${degree.id}Location`)}
+                  {text.degreeLocation(degree.id)}
                 </Typography>
               </Stack>
               <Typography variant="body2" color="text.secondary">
-                {t(`education.${degree.id}Detail`)}
+                {text.degreeDetail(degree.id)}
               </Typography>
             </CardContent>
           </Card>
         ))}
       </Box>
-      <Typography variant="h4" component="h2" sx={{ fontWeight: 700, pt: 4 }}>
-        {t('education.publicationTitle')}
+      <Typography variant="h4" sx={{ pt: 4 }}>
+        {text.PUBLICATION}
       </Typography>
       <PublicationCard />
     </Stack>

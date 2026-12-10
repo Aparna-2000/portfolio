@@ -1,5 +1,5 @@
 import Alert from '@mui/material/Alert';
-import { useTranslation } from 'react-i18next';
+import { useVmText } from '@portfolio/i18n/useVmText';
 import type { BannerKind, BannerMessage } from '../hooks/useBanner';
 
 // Green confirms something was added, red warns that something was removed.
@@ -16,7 +16,7 @@ interface Props {
 
 /** Strip pinned to the bottom edge. It stays until the user dismisses it. */
 export function NotificationBanner({ banner, onClose }: Props) {
-  const { t } = useTranslation('vms');
+  const text = useVmText();
   if (!banner) return null;
   const { severity, color } = BANNER_STYLES[banner.kind];
 
@@ -38,7 +38,7 @@ export function NotificationBanner({ banner, onClose }: Props) {
         color: '#fff',
       }}
     >
-      {t(`banner.${banner.kind}`, { name: banner.name })}
+      {text.banner(banner.kind, banner.name)}
     </Alert>
   );
 }

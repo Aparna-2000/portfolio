@@ -12,40 +12,38 @@ import Card from '@mui/material/Card';
 import CardContent from '@mui/material/CardContent';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useText } from '@portfolio/i18n/useText';
 import { ACCENT_GRADIENT } from '../theme';
 import { IconBadge } from './IconBadge';
 
 // Listed most recent first. Dates are deliberately not shown.
 const ROLES = [
   {
-    id: 'associate',
+    id: 'ASSOCIATE',
     Graphic: WorkIcon,
     highlights: [
-      { id: 'cloudUi', Graphic: CloudIcon },
-      { id: 'microFrontend', Graphic: LayersIcon },
-      { id: 'backend', Graphic: StorageIcon },
-      { id: 'testing', Graphic: BugReportIcon },
+      { id: 'CLOUD_UI', Graphic: CloudIcon },
+      { id: 'MICRO_FRONTEND', Graphic: LayersIcon },
+      { id: 'BACKEND', Graphic: StorageIcon },
+      { id: 'TESTING', Graphic: BugReportIcon },
     ],
   },
   {
-    id: 'intern',
+    id: 'INTERN',
     Graphic: RocketLaunchIcon,
     highlights: [
-      { id: 'billing', Graphic: ReceiptIcon },
-      { id: 'workflow', Graphic: AccountTreeIcon },
-      { id: 'localisation', Graphic: TranslateIcon },
+      { id: 'BILLING', Graphic: ReceiptIcon },
+      { id: 'WORKFLOW', Graphic: AccountTreeIcon },
+      { id: 'LOCALISATION', Graphic: TranslateIcon },
     ],
   },
 ];
 
 export function ExperienceSection() {
-  const { t } = useTranslation();
+  const text = useText();
   return (
     <Stack component="section" spacing={3}>
-      <Typography variant="h4" component="h2" sx={{ fontWeight: 700 }}>
-        {t('experience.title')}
-      </Typography>
+      <Typography variant="h4">{text.EXPERIENCE}</Typography>
       <Box>
         {ROLES.map((role) => (
           <Box key={role.id} sx={{ display: 'flex', gap: { xs: 1.5, sm: 3 } }}>
@@ -57,11 +55,9 @@ export function ExperienceSection() {
               <Box aria-hidden sx={{ flex: 1, width: 3, my: 1, background: ACCENT_GRADIENT }} />
             </Stack>
             <Box sx={{ flex: 1, minWidth: 0, pb: 4 }}>
-              <Typography variant="h5" component="h3" sx={{ fontWeight: 700 }}>
-                {t(`experience.${role.id}.role`)}
-              </Typography>
+              <Typography variant="h5">{text.role(role.id)}</Typography>
               <Typography color="primary" sx={{ fontWeight: 600, mb: 2 }}>
-                {t('experience.company')}
+                {text.COMPANY}
               </Typography>
               <Box
                 sx={{
@@ -85,11 +81,11 @@ export function ExperienceSection() {
                   >
                     <CardContent>
                       <highlight.Graphic color="primary" sx={{ fontSize: 40, mb: 1 }} />
-                      <Typography component="h4" sx={{ fontWeight: 700 }} gutterBottom>
-                        {t(`experience.${role.id}.${highlight.id}`)}
+                      <Typography variant="subtitle1" gutterBottom>
+                        {text.achievement(role.id, highlight.id)}
                       </Typography>
                       <Typography variant="body2" color="text.secondary">
-                        {t(`experience.${role.id}.${highlight.id}Detail`)}
+                        {text.achievementDetail(role.id, highlight.id)}
                       </Typography>
                     </CardContent>
                   </Card>

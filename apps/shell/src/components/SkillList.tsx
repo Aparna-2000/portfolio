@@ -10,19 +10,19 @@ import CardContent from '@mui/material/CardContent';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
-import { useTranslation } from 'react-i18next';
+import { useText } from '@portfolio/i18n/useText';
 import { useSelection } from '../hooks/useSelection';
 import { IconBadge } from './IconBadge';
 
-// Product names are the same in every language. Entries starting with "skills." are translated.
+// Product names are the same in every language. Entries starting with "SKILLS." are translated.
 const SKILL_GROUPS = [
   {
-    id: 'languages',
+    id: 'LANGUAGES',
     Graphic: CodeIcon,
     items: ['JavaScript (ES6+)', 'TypeScript', 'Python', 'SQL', 'HTML', 'CSS', 'Core Java'],
   },
   {
-    id: 'frontend',
+    id: 'FRONTEND',
     Graphic: WebIcon,
     items: [
       'React',
@@ -30,35 +30,33 @@ const SKILL_GROUPS = [
       'React Query',
       'Material UI',
       'Webpack',
-      'skills.microFrontends',
-      'skills.components',
-      'skills.localisation',
-      'skills.crossBrowser',
+      'SKILLS.MICRO_FRONTENDS',
+      'SKILLS.COMPONENTS',
+      'SKILLS.LOCALISATION',
+      'SKILLS.CROSS_BROWSER',
     ],
   },
-  { id: 'testing', Graphic: BugReportIcon, items: ['Jest', 'Cypress'] },
-  { id: 'backend', Graphic: StorageIcon, items: ['Node.js', 'Flask', 'FastAPI', 'MySQL', 'REST APIs'] },
+  { id: 'TESTING', Graphic: BugReportIcon, items: ['Jest', 'Cypress'] },
+  { id: 'BACKEND', Graphic: StorageIcon, items: ['Node.js', 'Flask', 'FastAPI', 'MySQL', 'REST APIs'] },
   {
-    id: 'devops',
+    id: 'DEVOPS',
     Graphic: BuildIcon,
     items: ['Docker', 'Jenkins', 'Nginx', 'Git', 'Postman', 'Figma', 'Jira', 'Confluence'],
   },
   {
-    id: 'security',
+    id: 'SECURITY',
     Graphic: SecurityIcon,
-    items: ['skills.cryptography', 'skills.network', 'skills.cloud', 'skills.pentest', 'skills.forensics'],
+    items: ['SKILLS.CRYPTOGRAPHY', 'SKILLS.NETWORK', 'SKILLS.CLOUD', 'SKILLS.PENTEST', 'SKILLS.FORENSICS'],
   },
 ];
 
 export function SkillList() {
-  const { t } = useTranslation();
+  const text = useText();
   const { isSelected, toggle } = useSelection();
 
   return (
     <Stack component="section" spacing={3}>
-      <Typography variant="h4" component="h2" sx={{ fontWeight: 700 }}>
-        {t('skills.title')}
-      </Typography>
+      <Typography variant="h4">{text.SKILLS}</Typography>
       <Box
         sx={{
           display: 'grid',
@@ -73,16 +71,14 @@ export function SkillList() {
                 <IconBadge>
                   <group.Graphic />
                 </IconBadge>
-                <Typography variant="h6" component="h3">
-                  {t(`skills.${group.id}`)}
-                </Typography>
+                <Typography variant="h6">{text.skillGroup(group.id)}</Typography>
               </Stack>
               <Stack direction="row" useFlexGap spacing={1} sx={{ flexWrap: 'wrap' }}>
                 {group.items.map((item) => (
                   <Chip
                     key={item}
                     size="small"
-                    label={item.startsWith('skills.') ? t(item) : item}
+                    label={text.skill(item)}
                     color={isSelected(item) ? 'primary' : 'default'}
                     aria-pressed={isSelected(item)}
                     onClick={() => toggle(item)}

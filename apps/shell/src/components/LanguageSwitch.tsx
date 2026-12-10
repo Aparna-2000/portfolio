@@ -1,6 +1,6 @@
 import ToggleButton from '@mui/material/ToggleButton';
 import ToggleButtonGroup from '@mui/material/ToggleButtonGroup';
-import { useTranslation } from 'react-i18next';
+import { useText } from '@portfolio/i18n/useText';
 
 // Names are shown in English in both languages, so a visitor can always find them.
 const LANGUAGES = [
@@ -9,17 +9,17 @@ const LANGUAGES = [
 ];
 
 export function LanguageSwitch() {
-  const { t, i18n } = useTranslation();
+  const text = useText();
 
   return (
     <ToggleButtonGroup
       exclusive
       size="small"
       color="primary"
-      aria-label={t('nav.language')}
-      value={i18n.language}
+      aria-label={text.NAV_LANGUAGE}
+      value={text.LANGUAGE}
       // MUI sends null when the active button is clicked again; keep the current language then.
-      onChange={(_event, code: string | null) => code && i18n.changeLanguage(code)}
+      onChange={(_event, code: string | null) => code && text.changeLanguage(code)}
     >
       {LANGUAGES.map(({ code, label }) => (
         <ToggleButton

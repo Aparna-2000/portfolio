@@ -1,34 +1,34 @@
 {
-  "title": "Virtual machines",
-  "name": "Name",
-  "size": "Size",
-  "status": "Status",
-  "actions": "Actions",
-  "create": "Create",
-  "delete": "Delete {{name}}",
-  "start": "Start {{name}}",
-  "stop": "Stop {{name}}",
-  "running": "Running",
-  "stopped": "Stopped",
-  "empty": "No virtual machines yet.",
-  "loadError": "Could not load virtual machines.",
-  "saveError": "The change could not be saved.",
-  "retry": "Retry",
-  "validation": {
-    "format": "Use 3 to 30 lowercase letters, digits or hyphens, starting with a letter.",
-    "duplicate": "That name is already in use."
+  "TITLE": "Virtual machines",
+  "NAME": "Name",
+  "SIZE": "Size",
+  "STATUS": "Status",
+  "ACTIONS": "Actions",
+  "CREATE": "Create",
+  "DELETE": "Delete {{name}}",
+  "START": "Start {{name}}",
+  "STOP": "Stop {{name}}",
+  "RUNNING": "Running",
+  "STOPPED": "Stopped",
+  "EMPTY": "No virtual machines yet.",
+  "LOAD_ERROR": "Could not load virtual machines.",
+  "SAVE_ERROR": "The change could not be saved.",
+  "RETRY": "Retry",
+  "VALIDATION": {
+    "FORMAT": "Use 3 to 30 lowercase letters, digits or hyphens, starting with a letter.",
+    "DUPLICATE": "That name is already in use."
   },
-  "sizes": {
-    "small": "Small",
-    "medium": "Medium",
-    "large": "Large"
+  "SIZES": {
+    "SMALL": "Small",
+    "MEDIUM": "Medium",
+    "LARGE": "Large"
   },
-  "banner": {
-    "created": "Virtual machine {{name}} created.",
-    "deleted": "Virtual machine {{name}} deleted."
+  "BANNER": {
+    "CREATED": "Virtual machine {{name}} created.",
+    "DELETED": "Virtual machine {{name}} deleted."
   },
-  "cpu": "Processor",
-  "sizeSpec": "{{label}}: {{vcpu}} vCPU, {{memory}} GB RAM",
-  "starting": "Starting",
-  "stopping": "Stopping"
+  "CPU": "Processor",
+  "SIZE_SPEC": "{{label}}: {{vcpu}} vCPU, {{memory}} GB RAM",
+  "STARTING": "Starting",
+  "STOPPING": "Stopping"
 }

@@ -36,3 +36,16 @@ describe.each([
     }
   });
 });
+
+it.each([
+  ['English common', enCommon],
+  ['English vms', enVms],
+  ['Japanese common', jaCommon],
+  ['Japanese vms', jaVms],
+])('writes every %s key as a CONSTANT', (_file, resource) => {
+  const wrong = flatten(resource)
+    .flatMap(([path]) => path.split('.'))
+    .filter((key) => !/^[A-Z][A-Z0-9_]*$/.test(key));
+
+  expect(wrong).toEqual([]);
+});

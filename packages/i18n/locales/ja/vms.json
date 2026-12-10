@@ -1,34 +1,34 @@
 {
-  "title": "仮想マシン",
-  "name": "名前",
-  "size": "サイズ",
-  "status": "状態",
-  "actions": "操作",
-  "create": "作成",
-  "delete": "{{name}}を削除",
-  "start": "{{name}}を起動",
-  "stop": "{{name}}を停止",
-  "running": "実行中",
-  "stopped": "停止中",
-  "empty": "仮想マシンはまだありません。",
-  "loadError": "仮想マシンを読み込めませんでした。",
-  "saveError": "変更を保存できませんでした。",
-  "retry": "再試行",
-  "validation": {
-    "format": "英小文字で始まる3〜30文字（英小文字、数字、ハイフン）で入力してください。",
-    "duplicate": "この名前はすでに使われています。"
+  "TITLE": "仮想マシン",
+  "NAME": "名前",
+  "SIZE": "サイズ",
+  "STATUS": "状態",
+  "ACTIONS": "操作",
+  "CREATE": "作成",
+  "DELETE": "{{name}}を削除",
+  "START": "{{name}}を起動",
+  "STOP": "{{name}}を停止",
+  "RUNNING": "実行中",
+  "STOPPED": "停止中",
+  "EMPTY": "仮想マシンはまだありません。",
+  "LOAD_ERROR": "仮想マシンを読み込めませんでした。",
+  "SAVE_ERROR": "変更を保存できませんでした。",
+  "RETRY": "再試行",
+  "VALIDATION": {
+    "FORMAT": "英小文字で始まる3〜30文字（英小文字、数字、ハイフン）で入力してください。",
+    "DUPLICATE": "この名前はすでに使われています。"
   },
-  "sizes": {
-    "small": "小",
-    "medium": "中",
-    "large": "大"
+  "SIZES": {
+    "SMALL": "小",
+    "MEDIUM": "中",
+    "LARGE": "大"
   },
-  "banner": {
-    "created": "仮想マシン「{{name}}」を作成しました。",
-    "deleted": "仮想マシン「{{name}}」を削除しました。"
+  "BANNER": {
+    "CREATED": "仮想マシン「{{name}}」を作成しました。",
+    "DELETED": "仮想マシン「{{name}}」を削除しました。"
   },
-  "cpu": "プロセッサ",
-  "sizeSpec": "{{label}}: {{vcpu}} vCPU、メモリ{{memory}} GB",
-  "starting": "起動中",
-  "stopping": "停止処理中"
+  "CPU": "プロセッサ",
+  "SIZE_SPEC": "{{label}}: {{vcpu}} vCPU、メモリ{{memory}} GB",
+  "STARTING": "起動中",
+  "STOPPING": "停止処理中"
 }

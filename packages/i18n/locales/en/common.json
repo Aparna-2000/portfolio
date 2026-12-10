@@ -1,88 +1,88 @@
 {
-  "nav": {
-    "home": "Home",
-    "experience": "Experience",
-    "console": "Cloud console demo",
-    "language": "Language",
-    "theme": "Switch between light and dark"
+  "NAV": {
+    "HOME": "Home",
+    "EXPERIENCE": "Experience",
+    "CONSOLE": "Cloud console demo",
+    "LANGUAGE": "Language",
+    "THEME": "Switch between light and dark"
   },
-  "home": {
-    "title": "Aparna Ramadass",
-    "cta": "Try the live demo",
-    "email": "Email me",
-    "linkedin": "LinkedIn",
-    "headline": "I build cloud products that are easy to use and hard to break.",
-    "summary": "At Rakuten I worked across the frontend and the Python services behind it, with automated testing and micro-frontends. I also hold a Master's in Cyber Security."
+  "HOME": {
+    "TITLE": "Aparna Ramadass",
+    "CTA": "Try the live demo",
+    "EMAIL": "Email me",
+    "LINKEDIN": "LinkedIn",
+    "HEADLINE": "I build cloud products that are easy to use and hard to break.",
+    "SUMMARY": "At Rakuten I worked across the frontend and the Python services behind it, with automated testing and micro-frontends. I also hold a Master's in Cyber Security."
   },
-  "experience": {
-    "title": "Experience",
-    "company": "Rakuten India",
-    "associate": {
-      "role": "Associate Software Engineer",
-      "cloudUi": "Interfaces for 10+ enterprise cloud services",
-      "cloudUiDetail": "Built React hooks based UIs for billing, monitoring and other services, managing state with Redux and React Query.",
-      "microFrontend": "Micro-frontend migration",
-      "microFrontendDetail": "Moved to a micro-frontend architecture to improve isolation between services.",
-      "backend": "Python services and data",
-      "backendDetail": "Worked on Flask and FastAPI endpoints behind the same interfaces, wrote and optimised MySQL queries and ran daily scheduled jobs.",
-      "testing": "Test-driven delivery",
-      "testingDetail": "Wrote Jest and Cypress tests and investigated end-to-end failures to improve reliability."
+  "EXPERIENCE": {
+    "TITLE": "Experience",
+    "COMPANY": "Rakuten India",
+    "ASSOCIATE": {
+      "ROLE": "Associate Software Engineer",
+      "CLOUD_UI": "Interfaces for 10+ enterprise cloud services",
+      "CLOUD_UI_DETAIL": "Built React hooks based UIs for billing, monitoring and other services, managing state with Redux and React Query.",
+      "MICRO_FRONTEND": "Micro-frontend migration",
+      "MICRO_FRONTEND_DETAIL": "Moved to a micro-frontend architecture to improve isolation between services.",
+      "BACKEND": "Python services and data",
+      "BACKEND_DETAIL": "Worked on Flask and FastAPI endpoints behind the same interfaces, wrote and optimised MySQL queries and ran daily scheduled jobs.",
+      "TESTING": "Test-driven delivery",
+      "TESTING_DETAIL": "Wrote Jest and Cypress tests and investigated end-to-end failures to improve reliability."
     },
-    "intern": {
-      "role": "Technical Intern",
-      "billing": "Billing interfaces",
-      "billingDetail": "Added new billing features to the private cloud UI and improved its usability.",
-      "localisation": "Internationalisation",
-      "localisationDetail": "Structured components for multi-language support, working with a remote team in Japan.",
-      "workflow": "Workflow UI",
-      "workflowDetail": "Developed multi-step provisioning flows with tracking by workflow ID."
+    "INTERN": {
+      "ROLE": "Technical Intern",
+      "BILLING": "Billing interfaces",
+      "BILLING_DETAIL": "Added new billing features to the private cloud UI and improved its usability.",
+      "LOCALISATION": "Internationalisation",
+      "LOCALISATION_DETAIL": "Structured components for multi-language support, working with a remote team in Japan.",
+      "WORKFLOW": "Workflow UI",
+      "WORKFLOW_DETAIL": "Developed multi-step provisioning flows with tracking by workflow ID."
     }
   },
-  "remote": {
-    "error": "The demo could not be loaded. The rest of the site still works.",
-    "retry": "Reload"
+  "REMOTE": {
+    "ERROR": "The demo could not be loaded. The rest of the site still works.",
+    "RETRY": "Reload"
   },
-  "meta": {
-    "title": "Aparna Ramadass | Software Engineer",
-    "description": "Portfolio of Aparna Ramadass, software engineer"
+  "META": {
+    "TITLE": "Aparna Ramadass | Software Engineer",
+    "DESCRIPTION": "Portfolio of Aparna Ramadass, software engineer"
   },
-  "skills": {
-    "title": "Skills",
-    "languages": "Languages",
-    "frontend": "Frontend",
-    "testing": "Testing",
-    "backend": "Backend",
-    "devops": "DevOps and tools",
-    "security": "Cyber Security",
-    "microFrontends": "Micro-frontends",
-    "components": "Component-based architecture",
-    "localisation": "i18n localisation",
-    "crossBrowser": "Cross-browser support",
-    "cryptography": "Cryptography",
-    "network": "Network security",
-    "cloud": "Cloud security",
-    "pentest": "Ethical hacking and penetration testing",
-    "forensics": "Digital forensics"
+  "SKILLS": {
+    "TITLE": "Skills",
+    "LANGUAGES": "Languages",
+    "FRONTEND": "Frontend",
+    "TESTING": "Testing",
+    "BACKEND": "Backend",
+    "DEVOPS": "DevOps and tools",
+    "SECURITY": "Cyber Security",
+    "MICRO_FRONTENDS": "Micro-frontends",
+    "COMPONENTS": "Component-based architecture",
+    "LOCALISATION": "i18n localisation",
+    "CROSS_BROWSER": "Cross-browser support",
+    "CRYPTOGRAPHY": "Cryptography",
+    "NETWORK": "Network security",
+    "CLOUD": "Cloud security",
+    "PENTEST": "Ethical hacking and penetration testing",
+    "FORENSICS": "Digital forensics"
   },
-  "education": {
-    "title": "Academic journey",
-    "btech": "B.Tech in Computer Science Engineering, PES University",
-    "msc": "Master's in Cyber Security, University of Surrey",
-    "publication": "Detection and Mitigation of Man-in-the-Middle Attack in IoT through Alternate Routing",
-    "btechDetail": "Network, information and IoT security, databases, data structures, web technologies and software engineering.",
-    "mscDetail": "Secure systems and applications, security architecture, digital forensics, network and cloud security, cyber governance, ethical hacking.",
-    "publicationLabel": "IEEE",
-    "publicationLink": "Read on IEEE Xplore",
-    "publicationTitle": "Publication",
-    "btechLocation": "Bangalore, India",
-    "mscLocation": "Guildford, United Kingdom"
+  "EDUCATION": {
+    "TITLE": "Academic journey",
+    "BTECH": "B.Tech in Computer Science Engineering, PES University",
+    "MSC": "Master's in Cyber Security, University of Surrey",
+    "PUBLICATION": "Detection and Mitigation of Man-in-the-Middle Attack in IoT through Alternate Routing",
+    "BTECH_DETAIL": "Network, information and IoT security, databases, data structures, web technologies and software engineering.",
+    "MSC_DETAIL": "Secure systems and applications, security architecture, digital forensics, network and cloud security, cyber governance, ethical hacking.",
+    "PUBLICATION_LABEL": "IEEE",
+    "PUBLICATION_LINK": "Read on IEEE Xplore",
+    "PUBLICATION_TITLE": "Publication",
+    "BTECH_LOCATION": "Bangalore, India",
+    "MSC_LOCATION": "Guildford, United Kingdom"
   },
-  "highlights": {
-    "services": "10+",
-    "servicesDetail": "enterprise cloud services",
-    "stack": "Full stack",
-    "stackDetail": "from interface to database",
-    "security": "Master's",
-    "securityDetail": "in Cyber Security"
+  "HIGHLIGHTS": {
+    "SERVICES": "10+",
+    "SERVICES_DETAIL": "enterprise cloud services",
+    "STACK": "Full stack",
+    "STACK_DETAIL": "from interface to database",
+    "SECURITY": "Master's",
+    "SECURITY_DETAIL": "in Cyber Security"
   }
 }

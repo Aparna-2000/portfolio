@@ -1,88 +1,88 @@
 {
-  "nav": {
-    "home": "ホーム",
-    "experience": "職務経歴",
-    "console": "クラウドコンソール",
-    "language": "言語",
-    "theme": "ライト／ダークを切り替える"
+  "NAV": {
+    "HOME": "ホーム",
+    "EXPERIENCE": "職務経歴",
+    "CONSOLE": "クラウドコンソール",
+    "LANGUAGE": "言語",
+    "THEME": "ライト／ダークを切り替える"
   },
-  "home": {
-    "title": "Aparna Ramadass",
-    "cta": "デモを試す",
-    "email": "メールする",
-    "linkedin": "LinkedIn",
-    "headline": "使いやすく、壊れにくいクラウドプロダクトをつくります。",
-    "summary": "楽天ではフロントエンドと、その背後のPythonサービスを担当し、自動テストとマイクロフロントエンドに取り組みました。サイバーセキュリティ修士。"
+  "HOME": {
+    "TITLE": "Aparna Ramadass",
+    "CTA": "デモを試す",
+    "EMAIL": "メールする",
+    "LINKEDIN": "LinkedIn",
+    "HEADLINE": "使いやすく、壊れにくいクラウドプロダクトをつくります。",
+    "SUMMARY": "楽天ではフロントエンドと、その背後のPythonサービスを担当し、自動テストとマイクロフロントエンドに取り組みました。サイバーセキュリティ修士。"
   },
-  "experience": {
-    "title": "職務経歴",
-    "company": "楽天インド",
-    "associate": {
-      "role": "アソシエイトソフトウェアエンジニア",
-      "cloudUi": "10以上のエンタープライズ向けクラウドサービスのUI",
-      "cloudUiDetail": "課金や監視などのUIをReact Hooksで開発し、ReduxとReact Queryで状態を管理。",
-      "microFrontend": "マイクロフロントエンドへの移行",
-      "microFrontendDetail": "サービス間の分離を高めるためにアーキテクチャを移行。",
-      "backend": "Pythonサービスとデータ",
-      "backendDetail": "同じUIを支えるFlaskとFastAPIのエンドポイント、MySQLクエリの作成と最適化、日次ジョブを担当。",
-      "testing": "テスト駆動の開発",
-      "testingDetail": "JestとCypressでテストを作成し、E2Eの失敗を調査して信頼性を向上。"
+  "EXPERIENCE": {
+    "TITLE": "職務経歴",
+    "COMPANY": "楽天インド",
+    "ASSOCIATE": {
+      "ROLE": "アソシエイトソフトウェアエンジニア",
+      "CLOUD_UI": "10以上のエンタープライズ向けクラウドサービスのUI",
+      "CLOUD_UI_DETAIL": "課金や監視などのUIをReact Hooksで開発し、ReduxとReact Queryで状態を管理。",
+      "MICRO_FRONTEND": "マイクロフロントエンドへの移行",
+      "MICRO_FRONTEND_DETAIL": "サービス間の分離を高めるためにアーキテクチャを移行。",
+      "BACKEND": "Pythonサービスとデータ",
+      "BACKEND_DETAIL": "同じUIを支えるFlaskとFastAPIのエンドポイント、MySQLクエリの作成と最適化、日次ジョブを担当。",
+      "TESTING": "テスト駆動の開発",
+      "TESTING_DETAIL": "JestとCypressでテストを作成し、E2Eの失敗を調査して信頼性を向上。"
     },
-    "intern": {
-      "role": "テクニカルインターン",
-      "billing": "課金UI",
-      "billingDetail": "プライベートクラウドのUIに課金の新機能を追加し、使いやすさを改善しました。",
-      "localisation": "国際化対応",
-      "localisationDetail": "日本のリモートチームと連携しながら、多言語対応できるようコンポーネントを設計しました。",
-      "workflow": "ワークフローUI",
-      "workflowDetail": "ワークフローIDで追跡できる、複数ステップのプロビジョニング画面を開発しました。"
+    "INTERN": {
+      "ROLE": "テクニカルインターン",
+      "BILLING": "課金UI",
+      "BILLING_DETAIL": "プライベートクラウドのUIに課金の新機能を追加し、使いやすさを改善しました。",
+      "LOCALISATION": "国際化対応",
+      "LOCALISATION_DETAIL": "日本のリモートチームと連携しながら、多言語対応できるようコンポーネントを設計しました。",
+      "WORKFLOW": "ワークフローUI",
+      "WORKFLOW_DETAIL": "ワークフローIDで追跡できる、複数ステップのプロビジョニング画面を開発しました。"
     }
   },
-  "remote": {
-    "error": "デモを読み込めませんでした。他のページは利用できます。",
-    "retry": "再読み込み"
+  "REMOTE": {
+    "ERROR": "デモを読み込めませんでした。他のページは利用できます。",
+    "RETRY": "再読み込み"
   },
-  "meta": {
-    "title": "Aparna Ramadass｜ソフトウェアエンジニア",
-    "description": "ソフトウェアエンジニア Aparna Ramadass のポートフォリオ"
+  "META": {
+    "TITLE": "Aparna Ramadass｜ソフトウェアエンジニア",
+    "DESCRIPTION": "ソフトウェアエンジニア Aparna Ramadass のポートフォリオ"
   },
-  "skills": {
-    "title": "スキル",
-    "languages": "言語",
-    "frontend": "フロントエンド",
-    "testing": "テスト",
-    "backend": "バックエンド",
-    "devops": "DevOpsとツール",
-    "security": "サイバーセキュリティ",
-    "microFrontends": "マイクロフロントエンド",
-    "components": "コンポーネント設計",
-    "localisation": "国際化（i18n）",
-    "crossBrowser": "クロスブラウザ対応",
-    "cryptography": "暗号技術",
-    "network": "ネットワークセキュリティ",
-    "cloud": "クラウドセキュリティ",
-    "pentest": "倫理的ハッキングと侵入テスト",
-    "forensics": "デジタルフォレンジック"
+  "SKILLS": {
+    "TITLE": "スキル",
+    "LANGUAGES": "言語",
+    "FRONTEND": "フロントエンド",
+    "TESTING": "テスト",
+    "BACKEND": "バックエンド",
+    "DEVOPS": "DevOpsとツール",
+    "SECURITY": "サイバーセキュリティ",
+    "MICRO_FRONTENDS": "マイクロフロントエンド",
+    "COMPONENTS": "コンポーネント設計",
+    "LOCALISATION": "国際化（i18n）",
+    "CROSS_BROWSER": "クロスブラウザ対応",
+    "CRYPTOGRAPHY": "暗号技術",
+    "NETWORK": "ネットワークセキュリティ",
+    "CLOUD": "クラウドセキュリティ",
+    "PENTEST": "倫理的ハッキングと侵入テスト",
+    "FORENSICS": "デジタルフォレンジック"
   },
-  "education": {
-    "title": "学歴",
-    "btech": "コンピュータサイエンス工学士、PES大学",
-    "msc": "サイバーセキュリティ修士、サリー大学",
-    "publication": "Detection and Mitigation of Man-in-the-Middle Attack in IoT through Alternate Routing",
-    "btechDetail": "ネットワーク・情報・IoTセキュリティ、データベース、データ構造、Web技術、ソフトウェア工学。",
-    "mscDetail": "セキュアシステムとアプリケーション、セキュリティアーキテクチャ、デジタルフォレンジック、ネットワークとクラウドのセキュリティ、サイバーガバナンス、倫理的ハッキング。",
-    "publicationLabel": "IEEE",
-    "publicationLink": "IEEE Xploreで読む",
-    "publicationTitle": "論文発表",
-    "btechLocation": "インド、バンガロール",
-    "mscLocation": "英国、ギルフォード"
+  "EDUCATION": {
+    "TITLE": "学歴",
+    "BTECH": "コンピュータサイエンス工学士、PES大学",
+    "MSC": "サイバーセキュリティ修士、サリー大学",
+    "PUBLICATION": "Detection and Mitigation of Man-in-the-Middle Attack in IoT through Alternate Routing",
+    "BTECH_DETAIL": "ネットワーク・情報・IoTセキュリティ、データベース、データ構造、Web技術、ソフトウェア工学。",
+    "MSC_DETAIL": "セキュアシステムとアプリケーション、セキュリティアーキテクチャ、デジタルフォレンジック、ネットワークとクラウドのセキュリティ、サイバーガバナンス、倫理的ハッキング。",
+    "PUBLICATION_LABEL": "IEEE",
+    "PUBLICATION_LINK": "IEEE Xploreで読む",
+    "PUBLICATION_TITLE": "論文発表",
+    "BTECH_LOCATION": "インド、バンガロール",
+    "MSC_LOCATION": "英国、ギルフォード"
   },
-  "highlights": {
-    "services": "10以上",
-    "servicesDetail": "エンタープライズ向けクラウドサービス",
-    "stack": "フルスタック",
-    "stackDetail": "画面からデータベースまで",
-    "security": "修士",
-    "securityDetail": "サイバーセキュリティ"
+  "HIGHLIGHTS": {
+    "SERVICES": "10以上",
+    "SERVICES_DETAIL": "エンタープライズ向けクラウドサービス",
+    "STACK": "フルスタック",
+    "STACK_DETAIL": "画面からデータベースまで",
+    "SECURITY": "修士",
+    "SECURITY_DETAIL": "サイバーセキュリティ"
   }
 }

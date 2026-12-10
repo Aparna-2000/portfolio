@@ -66,10 +66,14 @@ describe('portfolio', () => {
       cy.contains('a', 'Cloud console demo').click();
       cy.get('input').first().type('api-server');
       cy.contains('button', 'Create').click();
-      cy.get('[role="alert"]')
-        .invoke('outerWidth')
-        .should('be.closeTo', width * share, 2);
-      cy.document().its('documentElement.scrollWidth').should('be.lte', width);
+      // A scrollbar narrows the usable width, so measure the page rather than assume the viewport.
+      cy.document().then((doc) => {
+        const usable = doc.documentElement.clientWidth;
+        cy.get('[role="alert"]')
+          .invoke('outerWidth')
+          .should('be.closeTo', usable * share, 2);
+        expect(doc.documentElement.scrollWidth).to.be.lte(usable);
+      });
     });
   });
 });
